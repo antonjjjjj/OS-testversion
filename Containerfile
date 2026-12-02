@@ -25,7 +25,7 @@ COPY system_files/ /
 RUN --mount=type=bind,from=ctx,source=/build_files,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=tmpfs,dst=/tmp \
-    VARIANT="${VARIANT}" bash /ctx/build_files/build.sh
+    VARIANT="${VARIANT}" bash /ctx/build.sh
 
 # Kontrollerar att avbildningen följer bootc:s regler
 RUN bootc container lint

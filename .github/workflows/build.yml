@@ -42,7 +42,7 @@ jobs:
       packages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Bazzite-basen är stor, så vi rensar bort det GitHub förinstallerat
       # och lägger byggets lagring på den extra disken under /mnt.
@@ -58,7 +58,7 @@ jobs:
 
       - name: Bygg avbildning
         id: build
-        uses: redhat-actions/buildah-build@v2
+        uses: redhat-actions/buildah-build@v3
         with:
           containerfiles: ./Containerfile
           image: ${{ matrix.image_name }}
