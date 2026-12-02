@@ -1,4 +1,4 @@
-# Klassik OS
+# Klassisk OS
 
 Ett operativsystem för PC med ett XP-inspirerat skrivbord och allt man förväntar sig av en modern dator: spel, säkerhet, sök och molntjänster.
 
@@ -8,12 +8,12 @@ Ett operativsystem för PC med ett XP-inspirerat skrivbord och allt man förvän
 
 ## Hur det fungerar
 
-Klassik OS är en **egen Linux-distribution** byggd som en *bootc-avbildning*, alltså hela operativsystemet beskrivet i en `Containerfile`. GitHub bygger den varje natt. Datorer som kör Klassik OS laddar ned den nya versionen automatiskt och byter till den vid nästa omstart. Om något går sönder väljer du förra versionen i startmenyn.
+Klassisk OS är en **egen Linux-distribution** byggd som en *bootc-avbildning*, alltså hela operativsystemet beskrivet i en `Containerfile`. GitHub bygger den varje natt. Datorer som kör Klassisk OS laddar ned den nya versionen automatiskt och byter till den vid nästa omstart. Om något går sönder väljer du förra versionen i startmenyn.
 
 ```
 Bazzite (Fedora Atomic + KDE Plasma)   ← kärna, drivrutiner, Steam, säkerhet
         +  system_files/               ← vårt tema, layout, skript
-        =  ghcr.io/<du>/klassik-os     ← ditt operativsystem
+        =  ghcr.io/<du>/klassisk-os     ← ditt operativsystem
 ```
 
 | Modern funktion | Var den kommer ifrån |
@@ -37,9 +37,9 @@ system_files/                 Kopieras rakt in i operativsystemet
   usr/share/aurorae/…         Fönsterram: blå titelrad, röd stängknapp
   usr/share/color-schemes/…   Färgschema (beige fönster, blå markering)
   usr/share/plasma/…          Aktivitetsfält, standardlayout, utseendepaket
-  usr/share/wallpapers/…      Egen bakgrund "Klassik Himmel"
-  usr/share/klassik-os/       Startikon och listan med appar
-  usr/bin/klassik-forsta-start  Sätter temat + installerar appar vid första inloggning
+  usr/share/wallpapers/…      Egen bakgrund "klassisk Himmel"
+  usr/share/klassisk-os/       Startikon och listan med appar
+  usr/bin/klassisk-forsta-start  Sätter temat + installerar appar vid första inloggning
 tools/generera_tema.py        Ritar all grafik – ändra färgerna här
 .github/workflows/build.yml   Bygger och publicerar automatiskt
 Justfile                      Kommandon för att bygga och testa lokalt
@@ -51,7 +51,7 @@ Justfile                      Kommandon för att bygga och testa lokalt
 1. Installera **Bazzite** (KDE-varianten) från bazzite.gg på datorn. Kryssa i diskkryptering om du vill.
 2. Öppna en terminal och byt till ditt OS:
    ```bash
-   sudo bootc switch ghcr.io/<ditt-github-namn>/klassik-os:latest
+   sudo bootc switch ghcr.io/<ditt-github-namn>/klassisk-os:latest
    systemctl reboot
    ```
 3. Logga in. Första gången sätts XP-utseendet och apparna installeras i bakgrunden.
@@ -70,19 +70,19 @@ GitHub bygger tre varianter varje natt. Välj efter grafikkort i `bootc switch`:
 
 | Grafikkort | Avbildning |
 |---|---|
-| AMD Radeon, Intel (inbyggd eller Arc) | `ghcr.io/antonjjjjj/klassik-os:latest` |
-| NVIDIA GTX 16-serien och alla RTX | `ghcr.io/antonjjjjj/klassik-os-nvidia:latest` |
-| NVIDIA GTX 900 / GTX 1000 | `ghcr.io/antonjjjjj/klassik-os-nvidia-aldre:latest` |
+| AMD Radeon, Intel (inbyggd eller Arc) | `ghcr.io/antonjjjjj/klassisk-os:latest` |
+| NVIDIA GTX 16-serien och alla RTX | `ghcr.io/antonjjjjj/klassisk-os-nvidia:latest` |
+| NVIDIA GTX 900 / GTX 1000 | `ghcr.io/antonjjjjj/klassisk-os-nvidia-aldre:latest` |
 
-Osäker? Kör `klassik-grafikkoll` i en terminal. Den känner av grafikkortet och säger vilken variant som passar. Den körs också automatiskt vid första inloggningen och visar en notis om fel variant används.
+Osäker? Kör `klassisk-grafikkoll` i en terminal. Den känner av grafikkortet och säger vilken variant som passar. Den körs också automatiskt vid första inloggningen och visar en notis om fel variant används.
 
 Ljud, Wi-Fi, Bluetooth och skrivare fungerar likadant i alla varianter. Drivrutinerna finns i Linux-kärnan, och ljudet sköts av PipeWire.
 
 ## Ändra utseendet
 - **Färger på fönster och fält:** redigera `FARGER` i `tools/generera_tema.py`, kör `python3 tools/generera_tema.py`.
-- **Färger i program:** `system_files/usr/share/color-schemes/KlassikBla.colors`.
-- **Aktivitetsfältets innehåll:** `…/look-and-feel/se.klassikos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js`.
-- **Förinstallerade appar:** `system_files/usr/share/klassik-os/flatpaks.txt`.
+- **Färger i program:** `system_files/usr/share/color-schemes/KlassiskBla.colors`.
+- **Aktivitetsfältets innehåll:** `…/look-and-feel/se.klassiskos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js`.
+- **Förinstallerade appar:** `system_files/usr/share/klassisk-os/flatpaks.txt`.
 
 ## Om utseendet
 All grafik är egenritad i XP-*stil*. Inga Microsoft-filer, logotyper, ikoner eller den klassiska bakgrundsbilden används, och så bör det förbli om du vill dela OS:et med andra.
