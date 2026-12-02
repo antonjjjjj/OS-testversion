@@ -1,0 +1,3 @@
+# Linux-skript måste ha LF-radslut, annars går bygget sönder när man pushar från Windows
+* text=auto eol=lf
+*.png binary

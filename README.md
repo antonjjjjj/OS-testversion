@@ -1,0 +1,81 @@
+# Klassik OS
+
+Ett operativsystem för PC med ett XP-inspirerat skrivbord och allt man förväntar sig av en modern dator: spel, säkerhet, sök och molntjänster.
+
+![Förhandsvisning](docs/forhandsvisning.png)
+
+> Förhandsvisningen visar målbilden. Version 0.1 ger blå fönster, färger, bakgrund och ett aktivitetsfält längst ned. Den gröna, runda startknappen kommer i fas 2 (se [docs/FARDPLAN.md](docs/FARDPLAN.md)).
+
+## Hur det fungerar
+
+Klassik OS är en **egen Linux-distribution** byggd som en *bootc-avbildning*, alltså hela operativsystemet beskrivet i en `Containerfile`. GitHub bygger den varje natt. Datorer som kör Klassik OS laddar ned den nya versionen automatiskt och byter till den vid nästa omstart. Om något går sönder väljer du förra versionen i startmenyn.
+
+```
+Bazzite (Fedora Atomic + KDE Plasma)   ← kärna, drivrutiner, Steam, säkerhet
+        +  system_files/               ← vårt tema, layout, skript
+        =  ghcr.io/<du>/klassik-os     ← ditt operativsystem
+```
+
+| Modern funktion | Var den kommer ifrån |
+|---|---|
+| Sök i startmenyn, Meta-tangenten öppnar den | Kickoff (Plasma), plus KRunner med Alt+Mellanslag |
+| Notiscenter, fäst fönster mot kanterna, flera skrivbord | KWin / Plasma (fönsterväxlaren finns i fältet) |
+| Secure Boot, signerad kärna | Bazzite |
+| Diskkryptering (LUKS) | Kryssruta i installationsprogrammet |
+| Automatiska, atomära uppdateringar med rollback | bootc / rpm-ostree |
+| Steam, Proton, GPU-drivrutiner, HDR, VRR, HiDPI | Bazzite + Plasma 6 på Wayland |
+| Molnsynk | Nextcloud-klienten (Flatpak) och `rclone` för OneDrive/Google Drive |
+| AI-assistent | Alpaca, som kör språkmodeller lokalt på din dator (Flatpak) |
+| Appbutik | Discover (Flathub) |
+
+## Projektets filer
+
+```
+Containerfile                 Vilken bas som används + vad som läggs till
+build_files/build.sh          Körs under bygget (paket, kontroller)
+system_files/                 Kopieras rakt in i operativsystemet
+  usr/share/aurorae/…         Fönsterram: blå titelrad, röd stängknapp
+  usr/share/color-schemes/…   Färgschema (beige fönster, blå markering)
+  usr/share/plasma/…          Aktivitetsfält, standardlayout, utseendepaket
+  usr/share/wallpapers/…      Egen bakgrund "Klassik Himmel"
+  usr/share/klassik-os/       Startikon och listan med appar
+  usr/bin/klassik-forsta-start  Sätter temat + installerar appar vid första inloggning
+tools/generera_tema.py        Ritar all grafik – ändra färgerna här
+.github/workflows/build.yml   Bygger och publicerar automatiskt
+Justfile                      Kommandon för att bygga och testa lokalt
+```
+
+## Kom igång
+
+### 1. Lägg upp på GitHub
+Skapa ett repo (t.ex. `klassik-os`) och pusha projektet. Under **Actions** startar bygget. När det är klart finns avbildningen under **Packages**. Gör paketet publikt där.
+
+### 2. Installera på en PC
+1. Installera **Bazzite** (KDE-varianten) från bazzite.gg på datorn. Kryssa i diskkryptering om du vill.
+2. Öppna en terminal och byt till ditt OS:
+   ```bash
+   sudo bootc switch ghcr.io/<ditt-github-namn>/klassik-os:latest
+   systemctl reboot
+   ```
+3. Logga in. Första gången sätts XP-utseendet och apparna installeras i bakgrunden.
+
+Den här vägen har två fördelar. Bazzites installationsprogram sköter disk, kryptering och Secure Boot-nyckeln åt dig, och du slipper bygga en egen ISO innan grunden är klar.
+
+### 3. Testa lokalt (på en Linux-dator med podman och `just`)
+```bash
+just build          # bygg avbildningen
+just vm             # gör output/qcow2/disk.qcow2 att starta i GNOME Boxes / virt-manager
+just switch-local   # kör den lokala versionen på datorn du sitter vid
+```
+
+### NVIDIA-grafikkort?
+Ändra `BASE_IMAGE` i `Containerfile` till `ghcr.io/ublue-os/bazzite-nvidia:stable`.
+
+## Ändra utseendet
+- **Färger på fönster och fält:** redigera `FARGER` i `tools/generera_tema.py`, kör `python3 tools/generera_tema.py`.
+- **Färger i program:** `system_files/usr/share/color-schemes/KlassikBla.colors`.
+- **Aktivitetsfältets innehåll:** `…/look-and-feel/se.klassikos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js`.
+- **Förinstallerade appar:** `system_files/usr/share/klassik-os/flatpaks.txt`.
+
+## Om utseendet
+All grafik är egenritad i XP-*stil*. Inga Microsoft-filer, logotyper, ikoner eller den klassiska bakgrundsbilden används, och så bör det förbli om du vill dela OS:et med andra.

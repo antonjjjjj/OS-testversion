@@ -1,0 +1,60 @@
+# Bygger Klassik OS på GitHub och lägger avbildningen i GitHub Container Registry.
+# Datorer som kör Klassik OS hämtar sedan uppdateringar härifrån automatiskt.
+name: Bygg Klassik OS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"   # varje natt, så att säkerhetsuppdateringar från basen kommer med
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: klassik-os
+  IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Frigör diskutrymme
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+
+      - name: Bygg avbildning
+        id: build
+        uses: redhat-actions/buildah-build@v2
+        with:
+          containerfiles: ./Containerfile
+          image: ${{ env.IMAGE_NAME }}
+          tags: latest ${{ github.sha }}
+          oci: false
+
+      - name: Logga in på GHCR
+        if: github.event_name != 'pull_request'
+        uses: redhat-actions/podman-login@v1
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicera
+        if: github.event_name != 'pull_request'
+        uses: redhat-actions/push-to-registry@v2
+        with:
+          image: ${{ steps.build.outputs.image }}
+          tags: ${{ steps.build.outputs.tags }}
+          registry: ${{ env.IMAGE_REGISTRY }}
+
+      # Nästa steg (se docs/FARDPLAN.md): signera med cosign så att datorerna
+      # kan verifiera att uppdateringen verkligen kommer från dig.

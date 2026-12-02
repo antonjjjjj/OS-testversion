@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60">
+  <defs><linearGradient id="g-decoration" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D95FF"/><stop offset="0.12" stop-color="#0058EE"/><stop offset="0.85" stop-color="#0058EE"/><stop offset="1" stop-color="#0041C2"/></linearGradient><linearGradient id="s-decoration" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0041C2"/><stop offset="0.5" stop-color="#0058EE"/><stop offset="1" stop-color="#0041C2"/></linearGradient><linearGradient id="g-decoration-inactive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6C4F5"/><stop offset="0.12" stop-color="#7A96DF"/><stop offset="0.85" stop-color="#7A96DF"/><stop offset="1" stop-color="#6A85D1"/></linearGradient><linearGradient id="s-decoration-inactive" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A85D1"/><stop offset="0.5" stop-color="#7A96DF"/><stop offset="1" stop-color="#6A85D1"/></linearGradient></defs>
+  <path id="decoration-topleft" d="M0,30 V8 Q0,0 8,0 H8 V30 Z" fill="url(#g-decoration)"/>
+  <rect id="decoration-top" x="8" y="0" width="20" height="30" fill="url(#g-decoration)"/>
+  <path id="decoration-topright" d="M28,30 V0 H28 Q36,0 36,8 V30 Z" fill="url(#g-decoration)"/>
+  <rect id="decoration-left" x="4" y="30" width="4" height="20" fill="url(#s-decoration)"/>
+  <rect id="decoration-center" x="8" y="30" width="20" height="20" fill="#ECE9D8"/>
+  <rect id="decoration-right" x="28" y="30" width="4" height="20" fill="url(#s-decoration)"/>
+  <rect id="decoration-bottomleft" x="4" y="50" width="4" height="4" fill="#0041C2"/>
+  <rect id="decoration-bottom" x="8" y="50" width="20" height="4" fill="#0041C2"/>
+  <rect id="decoration-bottomright" x="28" y="50" width="4" height="4" fill="#0041C2"/>
+  <path id="decoration-inactive-topleft" d="M60,30 V8 Q60,0 68,0 H68 V30 Z" fill="url(#g-decoration-inactive)"/>
+  <rect id="decoration-inactive-top" x="68" y="0" width="20" height="30" fill="url(#g-decoration-inactive)"/>
+  <path id="decoration-inactive-topright" d="M88,30 V0 H88 Q96,0 96,8 V30 Z" fill="url(#g-decoration-inactive)"/>
+  <rect id="decoration-inactive-left" x="64" y="30" width="4" height="20" fill="url(#s-decoration-inactive)"/>
+  <rect id="decoration-inactive-center" x="68" y="30" width="20" height="20" fill="#ECE9D8"/>
+  <rect id="decoration-inactive-right" x="88" y="30" width="4" height="20" fill="url(#s-decoration-inactive)"/>
+  <rect id="decoration-inactive-bottomleft" x="64" y="50" width="4" height="4" fill="#6A85D1"/>
+  <rect id="decoration-inactive-bottom" x="68" y="50" width="20" height="4" fill="#6A85D1"/>
+  <rect id="decoration-inactive-bottomright" x="88" y="50" width="4" height="4" fill="#6A85D1"/>
+</svg>

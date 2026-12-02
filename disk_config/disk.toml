@@ -1,0 +1,10 @@
+# Inställningar för testdisken (qcow2) som `just vm` bygger.
+# Byt lösenordet innan du bygger – det här är bara för test i en VM.
+[[customizations.user]]
+name = "test"
+password = "byt-mig"
+groups = ["wheel"]
+
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "40 GiB"
