@@ -1,6 +1,6 @@
-# Bygger Klassik OS på GitHub och lägger avbildningen i GitHub Container Registry.
-# Datorer som kör Klassik OS hämtar sedan uppdateringar härifrån automatiskt.
-name: Bygg Klassik OS
+# Bygger Klassisk OS på GitHub och lägger avbildningen i GitHub Container Registry.
+# Datorer som kör Klassisk OS hämtar sedan uppdateringar härifrån automatiskt.
+name: Bygg Klassisk OS
 
 on:
   push:
@@ -26,15 +26,15 @@ jobs:
       matrix:
         include:
           # AMD Radeon och Intel (drivrutinerna finns i kärnan och Mesa)
-          - image_name: klassik-os
+          - image_name: klassisk-os
             base_image: ghcr.io/ublue-os/bazzite:stable
             variant: amd-intel
           # NVIDIA GTX 16-serien och alla RTX
-          - image_name: klassik-os-nvidia
+          - image_name: klassisk-os-nvidia
             base_image: ghcr.io/ublue-os/bazzite-nvidia-open:stable
             variant: nvidia
           # Äldre NVIDIA: GTX 900- och GTX 1000-serien
-          - image_name: klassik-os-nvidia-aldre
+          - image_name: klassisk-os-nvidia-aldre
             base_image: ghcr.io/ublue-os/bazzite-nvidia:stable
             variant: nvidia-aldre
     permissions:
@@ -44,8 +44,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Bazzite-basen är stor, så vi rensar bort det GitHub förinstallerat
+      # och lägger byggets lagring på den extra disken under /mnt.
       - name: Frigör diskutrymme
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache \
+                      /usr/local/share/boost /usr/share/swift /usr/local/.ghcup
+          sudo docker image prune --all --force || true
+          sudo mkdir -p /mnt/containers && sudo chown "$USER" /mnt/containers
+          mkdir -p ~/.local/share && rm -rf ~/.local/share/containers
+          ln -s /mnt/containers ~/.local/share/containers
+          df -h / /mnt
 
       - name: Bygg avbildning
         id: build

@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "KlassiskBla",
+        "Name": "Klassisk Blå",
+        "Description": "XP-inspirerat Plasma-tema för Klassisk OS",
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "X-Plasma-API": "5.0"
+}

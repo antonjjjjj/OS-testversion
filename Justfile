@@ -1,5 +1,5 @@
 # Kör med `just <kommando>` på en Linux-dator med podman (t.ex. Bazzite/Fedora).
-image_name := "klassik-os"
+image_name := "klassisk-os"
 tag := "latest"
 bib := "quay.io/centos-bootc/bootc-image-builder:latest"
 
@@ -21,10 +21,10 @@ vm: build
 # Byt din nuvarande Bazzite/Fedora Atomic-installation till den lokala avbildningen
 switch-local: build
     sudo bootc switch --transport containers-storage localhost/{{image_name}}:{{tag}}
-    @echo "Starta om datorn för att köra Klassik OS."
+    @echo "Starta om datorn för att köra Klassisk OS."
 
 # Kontrollera skript och SVG-filer
 check:
     bash -n build_files/build.sh
-    bash -n system_files/usr/bin/klassik-forsta-start
+    bash -n system_files/usr/bin/klassisk-forsta-start
     for f in $(find system_files -name '*.svg'); do xmllint --noout "$f"; done

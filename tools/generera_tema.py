@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genererar all grafik för Klassik OS-temat som SVG.
+"""Genererar all grafik för Klassisk OS-temat som SVG.
 
 Ändra färgerna i FARGER och kör:  python3 tools/generera_tema.py
 Allt skrivs till system_files/ så att det följer med nästa bygge.
@@ -52,7 +52,7 @@ def gradient(gid: str, stopp: list[tuple[float, str]], vertikal: bool = True) ->
 
 # ---------------------------------------------------------------------------
 # Fönsterram (Aurorae). Titelradens höjd = TitleEdgeTop + TitleHeight +
-# TitleEdgeBottom i KlassikBlarc = 4 + 22 + 4 = 30 px.
+# TitleEdgeBottom i KlassiskBlarc = 4 + 22 + 4 = 30 px.
 # ---------------------------------------------------------------------------
 T = 30   # titelradens höjd
 K = 8    # hörnbredd
@@ -203,17 +203,17 @@ def bakgrund(b: int, h: int) -> str:
 
 
 def main() -> None:
-    aur = ROT / "aurorae" / "themes" / "KlassikBla"
+    aur = ROT / "aurorae" / "themes" / "KlassiskBla"
     skriv(aur / "decoration.svg", dekoration())
     stang = (F["stang_ljus"], F["stang_mitt"], F["stang_mork"])
     bla = (F["titel_ljus"], F["titel_mitt"], F["titel_mork"])
     for namn, symbol in SYMBOLER.items():
         skriv(aur / f"{namn}.svg", knapp(symbol, *(stang if namn == "close" else bla)))
 
-    skriv(ROT / "plasma" / "desktoptheme" / "KlassikBla" / "widgets" / "panel-background.svg", panel())
-    skriv(ROT / "klassik-os" / "start.svg", startikon())
-    skriv(ROT / "wallpapers" / "KlassikHimmel" / "contents" / "images" / "1920x1080.svg", bakgrund(1920, 1080))
-    skriv(ROT / "wallpapers" / "KlassikHimmel" / "contents" / "images" / "3840x2160.svg", bakgrund(3840, 2160))
+    skriv(ROT / "plasma" / "desktoptheme" / "KlassiskBla" / "widgets" / "panel-background.svg", panel())
+    skriv(ROT / "klassisk-os" / "start.svg", startikon())
+    skriv(ROT / "wallpapers" / "KlassiskHimmel" / "contents" / "images" / "1920x1080.svg", bakgrund(1920, 1080))
+    skriv(ROT / "wallpapers" / "KlassiskHimmel" / "contents" / "images" / "3840x2160.svg", bakgrund(3840, 2160))
 
 
 if __name__ == "__main__":
