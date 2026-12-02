@@ -21,7 +21,10 @@ kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft M
 kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight IAX
 qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || true
 
-# 2. Appar (molnsynk, lokal AI m.m.) installeras för den här användaren
+# 2. Kolla att rätt variant för grafikkortet används
+/usr/bin/klassik-grafikkoll --notis || true
+
+# 3. Appar (molnsynk, lokal AI m.m.) installeras för den här användaren
 if command -v flatpak >/dev/null && [[ -f "$APPLISTA" ]]; then
     meddela "Välkommen till Klassik OS" "Installerar dina appar i bakgrunden…"
     flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo

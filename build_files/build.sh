@@ -9,8 +9,11 @@ dnf5 install -y \
     rclone \
     fuse
 
+# --- Vilken grafikvariant det här är (läses av klassik-grafikkoll) -------
+echo "${VARIANT:-amd-intel}" > /usr/share/klassik-os/variant
+
 # --- Rättigheter på våra skript --------------------------------------------
-chmod 0755 /usr/bin/klassik-forsta-start
+chmod 0755 /usr/bin/klassik-forsta-start /usr/bin/klassik-grafikkoll
 
 # --- Kontroll: temat finns där det ska ------------------------------------
 test -f /usr/share/plasma/look-and-feel/se.klassikos.desktop/metadata.json

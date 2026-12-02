@@ -47,10 +47,7 @@ Justfile                      Kommandon för att bygga och testa lokalt
 
 ## Kom igång
 
-### 1. Lägg upp på GitHub
-Skapa ett repo (t.ex. `klassik-os`) och pusha projektet. Under **Actions** startar bygget. När det är klart finns avbildningen under **Packages**. Gör paketet publikt där.
-
-### 2. Installera på en PC
+### Installera på en PC
 1. Installera **Bazzite** (KDE-varianten) från bazzite.gg på datorn. Kryssa i diskkryptering om du vill.
 2. Öppna en terminal och byt till ditt OS:
    ```bash
@@ -61,15 +58,25 @@ Skapa ett repo (t.ex. `klassik-os`) och pusha projektet. Under **Actions** start
 
 Den här vägen har två fördelar. Bazzites installationsprogram sköter disk, kryptering och Secure Boot-nyckeln åt dig, och du slipper bygga en egen ISO innan grunden är klar.
 
-### 3. Testa lokalt (på en Linux-dator med podman och `just`)
+### Testa lokalt (på en Linux-dator med podman och `just`)
 ```bash
 just build          # bygg avbildningen
 just vm             # gör output/qcow2/disk.qcow2 att starta i GNOME Boxes / virt-manager
 just switch-local   # kör den lokala versionen på datorn du sitter vid
 ```
 
-### NVIDIA-grafikkort?
-Ändra `BASE_IMAGE` i `Containerfile` till `ghcr.io/ublue-os/bazzite-nvidia:stable`.
+### Vilken variant ska jag välja?
+GitHub bygger tre varianter varje natt. Välj efter grafikkort i `bootc switch`:
+
+| Grafikkort | Avbildning |
+|---|---|
+| AMD Radeon, Intel (inbyggd eller Arc) | `ghcr.io/antonjjjjj/klassik-os:latest` |
+| NVIDIA GTX 16-serien och alla RTX | `ghcr.io/antonjjjjj/klassik-os-nvidia:latest` |
+| NVIDIA GTX 900 / GTX 1000 | `ghcr.io/antonjjjjj/klassik-os-nvidia-aldre:latest` |
+
+Osäker? Kör `klassik-grafikkoll` i en terminal. Den känner av grafikkortet och säger vilken variant som passar. Den körs också automatiskt vid första inloggningen och visar en notis om fel variant används.
+
+Ljud, Wi-Fi, Bluetooth och skrivare fungerar likadant i alla varianter. Drivrutinerna finns i Linux-kärnan, och ljudet sköts av PipeWire.
 
 ## Ändra utseendet
 - **Färger på fönster och fält:** redigera `FARGER` i `tools/generera_tema.py`, kör `python3 tools/generera_tema.py`.

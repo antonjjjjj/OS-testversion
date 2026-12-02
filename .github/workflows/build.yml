@@ -11,7 +11,6 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_NAME: klassik-os
   IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
 
 concurrency:
@@ -20,7 +19,24 @@ concurrency:
 
 jobs:
   build:
+    name: Bygg ${{ matrix.image_name }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # AMD Radeon och Intel (drivrutinerna finns i kärnan och Mesa)
+          - image_name: klassik-os
+            base_image: ghcr.io/ublue-os/bazzite:stable
+            variant: amd-intel
+          # NVIDIA GTX 16-serien och alla RTX
+          - image_name: klassik-os-nvidia
+            base_image: ghcr.io/ublue-os/bazzite-nvidia-open:stable
+            variant: nvidia
+          # Äldre NVIDIA: GTX 900- och GTX 1000-serien
+          - image_name: klassik-os-nvidia-aldre
+            base_image: ghcr.io/ublue-os/bazzite-nvidia:stable
+            variant: nvidia-aldre
     permissions:
       contents: read
       packages: write
@@ -36,8 +52,11 @@ jobs:
         uses: redhat-actions/buildah-build@v2
         with:
           containerfiles: ./Containerfile
-          image: ${{ env.IMAGE_NAME }}
+          image: ${{ matrix.image_name }}
           tags: latest ${{ github.sha }}
+          build-args: |
+            BASE_IMAGE=${{ matrix.base_image }}
+            VARIANT=${{ matrix.variant }}
           oci: false
 
       - name: Logga in på GHCR
