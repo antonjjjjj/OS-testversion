@@ -134,19 +134,30 @@ SYMBOLER = {
 # Plasma-tema: aktivitetsfältets bakgrund (9-delad ram)
 # ---------------------------------------------------------------------------
 def panel() -> str:
-    H, C = 30, 4
-    g = gradient("falt", [(0, F["falt_ljus"]), (0.08, F["falt_mitt"]), (0.9, F["falt_mitt"]), (1, F["falt_mork"])])
-    bitar = {
-        "topleft": (0, 0, C, C), "top": (C, 0, 20, C), "topright": (C + 20, 0, C, C),
-        "left": (0, C, C, H - 2 * C), "center": (C, C, 20, H - 2 * C), "right": (C + 20, C, C, H - 2 * C),
-        "bottomleft": (0, H - C, C, C), "bottom": (C, H - C, 20, C), "bottomright": (C + 20, H - C, C, C),
-    }
-    # En hel gradient bakom, varje bit är ett genomskinligt-fritt utsnitt av den
-    rader = [f'<rect id="{n}" x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#falt)"/>' for n, (x, y, w, h) in bitar.items()]
+    """Fältets bakgrund som 9-delad ram med rundade hörn (passar den flytande dockan)."""
+    C, W, H = 14, 20, 56          # hörnradie, mittbredd, total höjd
+    g = (f'<linearGradient id="falt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{H}">'
+         f'<stop offset="0" stop-color="{F["falt_ljus"]}"/><stop offset="0.12" stop-color="{F["falt_mitt"]}"/>'
+         f'<stop offset="0.88" stop-color="{F["falt_mitt"]}"/><stop offset="1" stop-color="{F["falt_mork"]}"/>'
+         f'</linearGradient>')
+    x2 = C + W
+    bitar = [
+        f'<path id="topleft" d="M0,{C} A{C},{C} 0 0 1 {C},0 L{C},{C} Z"/>',
+        f'<rect id="top" x="{C}" y="0" width="{W}" height="{C}"/>',
+        f'<path id="topright" d="M{x2},0 A{C},{C} 0 0 1 {x2+C},{C} L{x2},{C} Z"/>',
+        f'<rect id="left" x="0" y="{C}" width="{C}" height="{H-2*C}"/>',
+        f'<rect id="center" x="{C}" y="{C}" width="{W}" height="{H-2*C}"/>',
+        f'<rect id="right" x="{x2}" y="{C}" width="{C}" height="{H-2*C}"/>',
+        f'<path id="bottomleft" d="M0,{H-C} L{C},{H-C} L{C},{H} A{C},{C} 0 0 1 0,{H-C} Z"/>',
+        f'<rect id="bottom" x="{C}" y="{H-C}" width="{W}" height="{C}"/>',
+        f'<path id="bottomright" d="M{x2},{H-C} L{x2+C},{H-C} A{C},{C} 0 0 1 {x2},{H} Z"/>',
+    ]
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="{H}" viewBox="0 0 28 {H}">
+<svg xmlns="http://www.w3.org/2000/svg" width="{x2+C}" height="{H}" viewBox="0 0 {x2+C} {H}">
   <defs>{g}</defs>
-  {chr(10).join('  ' + r for r in rader)}
+  <g fill="url(#falt)">
+{chr(10).join('    ' + b for b in bitar)}
+  </g>
   <rect id="hint-compose-over-border" x="0" y="0" width="1" height="1" fill="none"/>
 </svg>"""
 

@@ -4,7 +4,7 @@ Ett operativsystem för PC med ett XP-inspirerat skrivbord och allt man förvän
 
 ![Förhandsvisning](docs/forhandsvisning.png)
 
-> Startknappen och XP-startmenyn är en egen Plasma-widget: `system_files/usr/share/plasma/plasmoids/se.klassiskos.startmeny`.
+> Skrivbordet har en flytande dock längst ned i mitten: grön startknapp med XP-startmeny, program som förstoras när musen glider över, och klocka. Båda är egna Plasma-widgets under `system_files/usr/share/plasma/plasmoids/`.
 
 ## Hur det fungerar
 

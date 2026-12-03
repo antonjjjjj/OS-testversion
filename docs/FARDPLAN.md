@@ -19,6 +19,9 @@
 - [ ] Inloggningsskärm (SDDM-tema) och uppstartsskärm (Plymouth)
 - [ ] Ljudschema för start, avslut och notiser (egna ljud)
 
+- [x] **Dock i Mac-stil**: flytande, centrerad, ikoner som förstoras och studsar, prickar för öppna program
+- [ ] Låta förstoringen växa ut ovanför dockan (kräver ett eget genomskinligt fönster)
+
 ## Fas 3 – Moderna funktioner med XP-skal
 - [ ] "Kontrollpanelen": en ingång i startmenyn som öppnar Systeminställningar i kategorivy
 - [ ] "Den här datorn": Dolphin-profil med diskar och molnmappar överst

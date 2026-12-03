@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="30" viewBox="0 0 28 30">
-  <defs><linearGradient id="falt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C8CF3"/><stop offset="0.08" stop-color="#245EDB"/><stop offset="0.9" stop-color="#245EDB"/><stop offset="1" stop-color="#1941A5"/></linearGradient></defs>
-    <rect id="topleft" x="0" y="0" width="4" height="4" fill="url(#falt)"/>
-  <rect id="top" x="4" y="0" width="20" height="4" fill="url(#falt)"/>
-  <rect id="topright" x="24" y="0" width="4" height="4" fill="url(#falt)"/>
-  <rect id="left" x="0" y="4" width="4" height="22" fill="url(#falt)"/>
-  <rect id="center" x="4" y="4" width="20" height="22" fill="url(#falt)"/>
-  <rect id="right" x="24" y="4" width="4" height="22" fill="url(#falt)"/>
-  <rect id="bottomleft" x="0" y="26" width="4" height="4" fill="url(#falt)"/>
-  <rect id="bottom" x="4" y="26" width="20" height="4" fill="url(#falt)"/>
-  <rect id="bottomright" x="24" y="26" width="4" height="4" fill="url(#falt)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="0 0 48 56">
+  <defs><linearGradient id="falt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="56"><stop offset="0" stop-color="#3C8CF3"/><stop offset="0.12" stop-color="#245EDB"/><stop offset="0.88" stop-color="#245EDB"/><stop offset="1" stop-color="#1941A5"/></linearGradient></defs>
+  <g fill="url(#falt)">
+    <path id="topleft" d="M0,14 A14,14 0 0 1 14,0 L14,14 Z"/>
+    <rect id="top" x="14" y="0" width="20" height="14"/>
+    <path id="topright" d="M34,0 A14,14 0 0 1 48,14 L34,14 Z"/>
+    <rect id="left" x="0" y="14" width="14" height="28"/>
+    <rect id="center" x="14" y="14" width="20" height="28"/>
+    <rect id="right" x="34" y="14" width="14" height="28"/>
+    <path id="bottomleft" d="M0,42 L14,42 L14,56 A14,14 0 0 1 0,42 Z"/>
+    <rect id="bottom" x="14" y="42" width="20" height="14"/>
+    <path id="bottomright" d="M34,42 L48,42 A14,14 0 0 1 34,56 Z"/>
+  </g>
   <rect id="hint-compose-over-border" x="0" y="0" width="1" height="1" fill="none"/>
 </svg>
