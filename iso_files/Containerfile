@@ -7,5 +7,5 @@ FROM ${AVBILDNING}
 ARG AVBILDNING
 COPY ./src /src
 RUN --mount=type=cache,target=/var/tmp/libdnf5,id=libdnf5 \
-    AVBILDNING="${AVBILDNING}" /src/build.sh
+    AVBILDNING="${AVBILDNING}" bash /src/build.sh
 RUN rm -rf /src
