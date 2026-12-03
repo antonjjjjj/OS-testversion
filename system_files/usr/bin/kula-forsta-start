@@ -43,6 +43,10 @@ kwriteconfig6 --file ksplashrc --group KSplash --key Theme se.kulaos.desktop
 /usr/bin/kula-grafikkoll --notis || true
 
 # 3. Appar (molnsynk, lokal AI m.m.) installeras för den här användaren
+# Hoppa över appinstallationen i live-miljön (start från USB)
+if grep -q 'rd.live.image' /proc/cmdline; then
+    APPLISTA=/dev/null
+fi
 if command -v flatpak >/dev/null && [[ -f "$APPLISTA" ]]; then
     meddela "Välkommen till Kula OS" "Installerar dina appar i bakgrunden…"
     flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo

@@ -35,8 +35,7 @@
 
 ## Fas 4 – Egen distribution på riktigt
 - [x] Signering med **cosign** (slås på med hemligheten SIGNING_SECRET, se README)
-- [x] Egen installations-ISO (interaktiv Anaconda via bootc-image-builder, byggs i Actions)
-- [ ] Live-ISO där man kan prova Kula OS innan installation
+- [x] Egen Live-ISO (Titanoboa): prova Kula OS från USB och installera därifrån
 - [ ] Eget namn och egen logga i `/usr/lib/os-release` och på uppstartsskärmen
 - [ ] Hemsida + nedladdningssida
 

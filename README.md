@@ -46,14 +46,14 @@ Kula OS bygger på [Bazzite](https://bazzite.gg) (Fedora Atomic med KDE Plasma) 
 
 ## Installera
 
-### Från installations-ISO (enklast)
+### Från Live-ISO (enklast)
 1. Gå till **Actions → Bygg installations-ISO → Run workflow** och välj variant efter grafikkort:
    `kula-os` (AMD/Intel), `kula-os-nvidia` (GTX 16/RTX) eller `kula-os-nvidia-aldre` (GTX 900/1000).
-2. När körningen är klar (ca 30–60 min) laddar du ned ISO:n under **Artifacts** längst ned på sidan.
-3. Skriv den till ett USB-minne med t.ex. [Fedora Media Writer](https://fedoraproject.org/workstation/download) eller balenaEtcher, och starta datorn från det.
-4. Installationen frågar själv efter språk, disk, eventuell kryptering och användare – inget installeras utan att du väljer disk.
+2. När körningen är klar laddar du ned ISO:n under **Artifacts** längst ned på sidan och packar upp zippen.
+3. Skriv ISO:n till ett USB-minne med t.ex. [Fedora Media Writer](https://fedoraproject.org/workstation/download) eller balenaEtcher, och starta datorn från det.
+4. Kula OS startar direkt från USB-minnet så att du kan prova det. Klicka **Installera Kula OS** när du vill installera – du väljer själv språk, disk, kryptering och användare. Installationen hämtar Kula OS från GitHub, så datorn behöver internet.
 
-Efter installationen kopplar Kula OS automatiskt in sig på uppdateringarna här på GitHub.
+ISO:n byggs med Universal Blues [Titanoboa](https://github.com/ublue-os/titanoboa), samma verktyg som används för Bazzite och Bluefin.
 
 ### Från en befintlig Bazzite-installation
 ```bash
@@ -110,7 +110,7 @@ tools/generera_tema.py            Ritar tema, fält och Trio-loggan
 tools/generera_uppstart.py        Ritar uppstarts- och inloggningsbilderna (kräver rsvg-convert)
 tools/generera_ikoner.py          Ritar ikonpaketet Kula
 tools/generera_ljud.py            Komponerar ljudtemat Kula (kräver numpy och ffmpeg)
-disk_config/iso.toml              Inställningar för installations-ISO:n (interaktiv installation)
+iso_files/konfigurera-iso.sh      Lägger till installationsprogrammet i Live-ISO:n
 docs/FARDPLAN.md                  Vad som är klart och vad som kommer
 ```
 
@@ -119,7 +119,6 @@ docs/FARDPLAN.md                  Vad som är klart och vad som kommer
 just build          # bygg avbildningen
 just vm             # gör en virtuell disk att testa i
 just switch-local   # kör den lokala versionen på datorn du sitter vid
-just iso            # bygg installations-ISO (t.ex. `just iso kula-os-nvidia`)
 ```
 
 ## Om utseendet
