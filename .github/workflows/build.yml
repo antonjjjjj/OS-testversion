@@ -1,6 +1,6 @@
-# Bygger Klassisk OS på GitHub och lägger avbildningen i GitHub Container Registry.
-# Datorer som kör Klassisk OS hämtar sedan uppdateringar härifrån automatiskt.
-name: Bygg Klassisk OS
+# Bygger Kula OS på GitHub och lägger avbildningen i GitHub Container Registry.
+# Datorer som kör Kula OS hämtar sedan uppdateringar härifrån automatiskt.
+name: Bygg Kula OS
 
 on:
   push:
@@ -26,15 +26,15 @@ jobs:
       matrix:
         include:
           # AMD Radeon och Intel (drivrutinerna finns i kärnan och Mesa)
-          - image_name: klassisk-os
+          - image_name: kula-os
             base_image: ghcr.io/ublue-os/bazzite:stable
             variant: amd-intel
           # NVIDIA GTX 16-serien och alla RTX
-          - image_name: klassisk-os-nvidia
+          - image_name: kula-os-nvidia
             base_image: ghcr.io/ublue-os/bazzite-nvidia-open:stable
             variant: nvidia
           # Äldre NVIDIA: GTX 900- och GTX 1000-serien
-          - image_name: klassisk-os-nvidia-aldre
+          - image_name: kula-os-nvidia-aldre
             base_image: ghcr.io/ublue-os/bazzite-nvidia:stable
             variant: nvidia-aldre
     permissions:

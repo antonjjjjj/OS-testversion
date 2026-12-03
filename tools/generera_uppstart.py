@@ -11,8 +11,8 @@ import tempfile
 from pathlib import Path
 
 ROT = Path(__file__).resolve().parent.parent / "system_files" / "usr" / "share"
-PLYMOUTH = ROT / "plymouth" / "themes" / "klassisk"
-INLOGG = ROT / "wallpapers" / "KlassiskInloggning" / "contents" / "images"
+PLYMOUTH = ROT / "plymouth" / "themes" / "kula"
+INLOGG = ROT / "wallpapers" / "KulaInloggning" / "contents" / "images"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generera_tema import startikon  # noqa: E402  (Trio-loggan)
@@ -37,10 +37,10 @@ def png(svg: str, ut: Path, bredd: int | None = None) -> None:
 
 
 def logga_med_namn(bredd: int = 420) -> str:
-    """Trio + "Klassisk OS" i vitt, för svart eller blå bakgrund."""
+    """Trio + "Kula OS" i vitt, för svart eller blå bakgrund."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{bredd}" height="250" viewBox="0 0 420 250">
   <g transform="translate(130,0) scale(2.5)">{trio_inre()}</g>
-  <text x="210" y="222" text-anchor="middle" font-family="DejaVu Sans" font-size="44" font-weight="bold" fill="#FFFFFF">Klassisk<tspan font-weight="normal" fill="#8CC4FF" dx="10">OS</tspan></text>
+  <text x="210" y="222" text-anchor="middle" font-family="DejaVu Sans" font-size="52" font-weight="bold" fill="#FFFFFF">Kula<tspan font-weight="normal" fill="#8CC4FF" dx="12">OS</tspan></text>
 </svg>"""
 
 
@@ -75,15 +75,22 @@ def plymouth() -> None:
 
 
 def inloggning(b: int, h: int) -> str:
-    """Inloggningsbakgrund i välkomstskärmsstil: mörka band, ljusare mitt, Trio till vänster."""
-    band = 0.11 * 1080
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{b}" height="{h}" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+    """Inloggnings-/låsskärmsbakgrund i välkomststil.
+
+    Ritas i skärmens eget format så att banden aldrig beskärs, och med stora,
+    enkla former eftersom Plasma gör bakgrunden suddig när inloggningsrutan visas.
+    """
+    H = 1080
+    W = round(H * b / h)
+    band = 0.10 * H
+    lx = W * 0.22            # loggans mitt i x-led
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{b}" height="{h}" viewBox="0 0 {W} {H}">
   <defs>
     <linearGradient id="mitt" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#5A86E0"/><stop offset="1" stop-color="#3F68CC"/>
     </linearGradient>
-    <radialGradient id="sken" cx="0.22" cy="0.38" r="0.55">
-      <stop offset="0" stop-color="#9CC2FF" stop-opacity="0.75"/><stop offset="1" stop-color="#9CC2FF" stop-opacity="0"/>
+    <radialGradient id="sken" cx="{lx / W:.3f}" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#A9CCFF" stop-opacity="0.8"/><stop offset="1" stop-color="#A9CCFF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="linjeV" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.3" stop-color="#FFFFFF"/>
@@ -94,21 +101,21 @@ def inloggning(b: int, h: int) -> str:
       <stop offset="0.7" stop-color="#F59A1B"/><stop offset="1" stop-color="#F59A1B" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1920" height="1080" fill="url(#mitt)"/>
-  <rect width="1920" height="1080" fill="url(#sken)"/>
-  <rect width="1920" height="{band}" fill="#0B2F96"/>
-  <rect y="{band}" width="1920" height="3" fill="url(#linjeV)"/>
-  <rect y="{1080 - band}" width="1920" height="{band}" fill="#0B2F96"/>
-  <rect y="{1080 - band - 3}" width="1920" height="3" fill="url(#linjeO)"/>
-  <g transform="translate(300,330) scale(3.4)">{trio_inre()}</g>
-  <text x="409" y="640" text-anchor="middle" font-family="DejaVu Sans" font-size="60" font-weight="bold" fill="#FFFFFF">Klassisk<tspan font-weight="normal" fill="#D6E6FF" dx="12">OS</tspan></text>
-  <text x="409" y="705" text-anchor="middle" font-family="DejaVu Sans" font-size="34" font-style="italic" fill="#FFFFFF" opacity="0.9">Välkommen</text>
+  <rect width="{W}" height="{H}" fill="url(#mitt)"/>
+  <rect width="{W}" height="{H}" fill="url(#sken)"/>
+  <rect width="{W}" height="{band}" fill="#0B2F96"/>
+  <rect y="{band}" width="{W}" height="5" fill="url(#linjeV)"/>
+  <rect y="{H - band}" width="{W}" height="{band}" fill="#0B2F96"/>
+  <rect y="{H - band - 5}" width="{W}" height="5" fill="url(#linjeO)"/>
+  <g transform="translate({lx - 136},{250}) scale(4.25)">{trio_inre()}</g>
+  <text x="{lx}" y="{640}" text-anchor="middle" font-family="DejaVu Sans" font-size="84" font-weight="bold" fill="#FFFFFF">Kula<tspan font-weight="normal" fill="#E2EEFF" dx="16">OS</tspan></text>
 </svg>"""
 
 
 def inloggningsbakgrund() -> None:
-    png(inloggning(1920, 1080), INLOGG / "1920x1080.png")
-    png(inloggning(3840, 2160), INLOGG / "3840x2160.png")
+    # Flera format så att Plasma väljer det som passar skärmen bäst
+    for b, h in [(1920, 1080), (1920, 1200), (2560, 1080), (3440, 1440), (2560, 1600), (3840, 2160)]:
+        png(inloggning(b, h), INLOGG / f"{b}x{h}.png")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "se.kulaos.desktop",
+        "Name": "Kula OS",
+        "Description": "XP-inspirerat utseende: blå fönster, aktivitetsfält längst ned och startmeny med sök",
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

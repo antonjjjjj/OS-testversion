@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Körs en gång per användare vid första inloggningen i Plasma.
+# Sätter Kula OS-utseendet och installerar apparna i flatpaks.txt.
+# Kör `kula-forsta-start --igen` för att göra om det.
+set -uo pipefail
+
+MARKERING="${XDG_STATE_HOME:-$HOME/.local/state}/kula-os/forsta-start-klar"
+APPLISTA=/usr/share/kula-os/flatpaks.txt
+
+if [[ "${1:-}" != "--igen" && -f "$MARKERING" ]]; then
+    exit 0
+fi
+
+meddela() { command -v notify-send >/dev/null && notify-send -a "Kula OS" -i /usr/share/kula-os/start.svg "$1" "${2:-}"; }
+
+# 1. Utseende: färger, fönsterram, aktivitetsfält, bakgrund
+plasma-apply-lookandfeel --apply se.kulaos.desktop --resetLayout || true
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__KulaBla
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft M
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight IAX
+qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || true
+# Låsskärmen (t.ex. efter viloläge) med Kula-bakgrunden i stället för basens
+kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
+    --group General --key Image "file:///usr/share/wallpapers/KulaInloggning/"
+
+# Laddningsskärm efter inloggning med Trio
+kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
+kwriteconfig6 --file ksplashrc --group KSplash --key Theme se.kulaos.desktop
+
+# 2. Kolla att rätt variant för grafikkortet används
+/usr/bin/kula-grafikkoll --notis || true
+
+# 3. Appar (molnsynk, lokal AI m.m.) installeras för den här användaren
+if command -v flatpak >/dev/null && [[ -f "$APPLISTA" ]]; then
+    meddela "Välkommen till Kula OS" "Installerar dina appar i bakgrunden…"
+    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    mapfile -t appar < <(grep -vE '^\s*(#|$)' "$APPLISTA")
+    if (( ${#appar[@]} )); then
+        flatpak install --user --noninteractive flathub "${appar[@]}" \
+            && meddela "Klart!" "Dina appar är installerade." \
+            || meddela "Vissa appar kunde inte installeras" "Försök igen med: kula-forsta-start --igen"
+    fi
+fi
+
+mkdir -p "$(dirname "$MARKERING")"
+touch "$MARKERING"

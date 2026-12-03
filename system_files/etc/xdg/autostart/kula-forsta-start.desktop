@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kula OS – första start
+Exec=/usr/bin/kula-forsta-start
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

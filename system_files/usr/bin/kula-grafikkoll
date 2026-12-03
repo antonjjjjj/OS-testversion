@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Kollar vilket grafikkort datorn har och om rätt Kula OS-variant används.
+# Kör utan flaggor i en terminal, eller med --notis för en skrivbordsnotis.
+set -uo pipefail
+
+VARIANT=$(cat /usr/share/kula-os/variant 2>/dev/null || echo okand)
+GPUER=$(lspci -nn 2>/dev/null | grep -Ei 'vga|3d controller|display controller')
+AGARE=antonjjjjj
+
+rekommenderad=kula-os
+if grep -qi nvidia <<<"$GPUER"; then
+    # GTX 900 (Maxwell), GTX 1000 (Pascal) och Titan V (Volta) behöver den äldre drivrutinen
+    if grep -Eqi 'GTX (9[0-9]{2}|10[0-9]{2}|75[0-9]|745)|TITAN (X|Xp|V)\b|Quadro P|Quadro M' <<<"$GPUER" \
+       && ! grep -Eqi 'GTX 16|RTX' <<<"$GPUER"; then
+        rekommenderad=kula-os-nvidia-aldre
+    else
+        rekommenderad=kula-os-nvidia
+    fi
+fi
+
+case "$VARIANT" in
+    amd-intel)    nuvarande=kula-os ;;
+    nvidia)       nuvarande=kula-os-nvidia ;;
+    nvidia-aldre) nuvarande=kula-os-nvidia-aldre ;;
+    *)            nuvarande=okand ;;
+esac
+
+kommando="sudo bootc switch ghcr.io/${AGARE}/${rekommenderad}:latest && systemctl reboot"
+
+if [[ "$nuvarande" == "$rekommenderad" ]]; then
+    [[ "${1:-}" == "--notis" ]] || echo "Allt rätt: du kör $nuvarande, som passar ditt grafikkort."
+    exit 0
+fi
+
+text="Ditt grafikkort passar bättre med $rekommenderad (du kör $nuvarande). Byt med: $kommando"
+if [[ "${1:-}" == "--notis" ]] && command -v notify-send >/dev/null; then
+    notify-send -u critical -a "Kula OS" -i /usr/share/kula-os/start.svg "Fel grafikvariant" "$text"
+else
+    echo "$GPUER"
+    echo
+    echo "$text"
+fi
+exit 1

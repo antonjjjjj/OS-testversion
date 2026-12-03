@@ -4,13 +4,13 @@ set -euxo pipefail
 
 # --- Extra paket ----------------------------------------------------------
 # Håll listan kort: allt som kan installeras som Flatpak installeras hellre
-# vid första inloggningen (se klassisk-forsta-start), så hålls basen ren.
+# vid första inloggningen (se kula-forsta-start), så hålls basen ren.
 dnf5 install -y \
     rclone \
     fuse
 
-# --- Vilken grafikvariant det här är (läses av klassisk-grafikkoll) -------
-echo "${VARIANT:-amd-intel}" > /usr/share/klassisk-os/variant
+# --- Vilken grafikvariant det här är (läses av kula-grafikkoll) -------
+echo "${VARIANT:-amd-intel}" > /usr/share/kula-os/variant
 
 # --- Appbutik: Bazzite använder Bazaar i stället för KDE Discover ---------
 # Leta upp rätt programfil och skriv in den i dockan och startmenyn.
@@ -19,7 +19,7 @@ if [[ -z "$APPBUTIK" ]]; then
     APPBUTIK=$(ls /usr/share/applications | grep -i -m1 'discover.*\.desktop$' || echo io.github.kolunmi.Bazaar.desktop)
 fi
 echo "Appbutik: $APPBUTIK"
-grep -rl APPBUTIK /usr/share/plasma/plasmoids/se.klassiskos.* | xargs -r sed -i "s|APPBUTIK|${APPBUTIK}|g"
+grep -rl APPBUTIK /usr/share/plasma/plasmoids/se.kulaos.* | xargs -r sed -i "s|APPBUTIK|${APPBUTIK}|g"
 
 # --- Uppstartsskärm (Plymouth) med Trio-loggan -----------------------------
 # Lösenordsrutan (t.ex. för diskkryptering) använder samma småbilder som
@@ -27,16 +27,16 @@ grep -rl APPBUTIK /usr/share/plasma/plasmoids/se.klassiskos.* | xargs -r sed -i 
 for f in entry bullet lock capslock keyboard keymap-render; do
     for kalla in spinner bgrt; do
         if [[ -f "/usr/share/plymouth/themes/$kalla/$f.png" ]]; then
-            cp -n "/usr/share/plymouth/themes/$kalla/$f.png" /usr/share/plymouth/themes/klassisk/ || true
+            cp -n "/usr/share/plymouth/themes/$kalla/$f.png" /usr/share/plymouth/themes/kula/ || true
             break
         fi
     done
 done
 mkdir -p /etc/plymouth
 if [[ -f /etc/plymouth/plymouthd.conf ]] && grep -q '^Theme=' /etc/plymouth/plymouthd.conf; then
-    sed -i 's/^Theme=.*/Theme=klassisk/' /etc/plymouth/plymouthd.conf
+    sed -i 's/^Theme=.*/Theme=kula/' /etc/plymouth/plymouthd.conf
 else
-    printf '[Daemon]\nTheme=klassisk\nShowDelay=0\n' > /etc/plymouth/plymouthd.conf
+    printf '[Daemon]\nTheme=kula\nShowDelay=0\n' > /etc/plymouth/plymouthd.conf
 fi
 # Uppstartsskärmen ligger i initramfs, så den byggs om med det nya temat.
 # Misslyckas det behålls den gamla (OS:et startar ändå, bara med Bazzites skärm).
@@ -54,12 +54,13 @@ fi
 # --- Inloggningsskärmens bakgrund ------------------------------------------
 # Nya Fedora/Bazzite använder Plasma Login Manager (fast Breeze-tema, men egen
 # bakgrund går att sätta). Äldre använder SDDM. Vi sätter bakgrunden för båda.
-INLOGG=/usr/share/wallpapers/KlassiskInloggning/contents/images/1920x1080.png
+INLOGG_PAKET=/usr/share/wallpapers/KulaInloggning/              # Plasma väljer rätt storlek själv
+INLOGG=/usr/share/wallpapers/KulaInloggning/contents/images/1920x1080.png   # SDDM vill ha en fil
 if [[ -e /usr/lib/systemd/system/plasmalogin.service ]]; then
     # Måste ligga i själva plasmalogin.conf – inställningar i .conf.d ignoreras för bakgrunden
     kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --key WallpaperPluginId org.kde.image
     kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --group Wallpaper --group org.kde.image \
-        --group General --key Image "file://$INLOGG"
+        --group General --key Image "file://$INLOGG_PAKET"
     echo "Inloggning: Plasma Login Manager"
 fi
 if [[ -d /usr/share/sddm/themes/breeze ]]; then
@@ -67,17 +68,23 @@ if [[ -d /usr/share/sddm/themes/breeze ]]; then
     echo "Inloggning: SDDM (Breeze)"
 fi
 
+# --- Låsskärmen (efter viloläge) får samma bakgrund som inloggningen ---------
+# Systemstandard för alla användare; första-start-skriptet sätter den också per användare.
+kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
+    --group General --key Image "file://$INLOGG_PAKET"
+
 # --- Rättigheter på våra skript --------------------------------------------
-chmod 0755 /usr/bin/klassisk-forsta-start /usr/bin/klassisk-grafikkoll
+chmod 0755 /usr/bin/kula-forsta-start /usr/bin/kula-grafikkoll
 
 # --- Kontroll: temat finns där det ska ------------------------------------
-test -f /usr/share/plasma/look-and-feel/se.klassiskos.desktop/metadata.json
-test -f /usr/share/aurorae/themes/KlassiskBla/decoration.svg
-test -f /usr/share/color-schemes/KlassiskBla.colors
-test -f /usr/share/plasma/plasmoids/se.klassiskos.startmeny/contents/ui/main.qml
-test -f /usr/share/plasma/plasmoids/se.klassiskos.docka/contents/ui/main.qml
-test -f /usr/share/plymouth/themes/klassisk/klassisk.plymouth
-test -f /usr/share/plasma/look-and-feel/se.klassiskos.desktop/contents/splash/Splash.qml
+test -f /usr/share/plasma/look-and-feel/se.kulaos.desktop/metadata.json
+test -f /usr/share/aurorae/themes/KulaBla/decoration.svg
+test -f /usr/share/color-schemes/KulaBla.colors
+test -f /usr/share/plasma/plasmoids/se.kulaos.startmeny/contents/ui/main.qml
+test -f /usr/share/plasma/plasmoids/se.kulaos.docka/contents/ui/main.qml
+test -f /usr/share/plymouth/themes/kula/kula.plymouth
+test -f /usr/share/plasma/look-and-feel/se.kulaos.desktop/contents/splash/Splash.qml
 
 # Städa
 dnf5 clean all

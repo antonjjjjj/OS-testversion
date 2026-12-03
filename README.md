@@ -1,89 +1,93 @@
-# Klassisk OS
+<p align="center">
+  <img src="docs/bilder/trio.png" width="128" alt="Trio – Kula OS logga">
+</p>
 
-Ett operativsystem för PC med ett XP-inspirerat skrivbord och allt man förväntar sig av en modern dator: spel, säkerhet, sök och molntjänster.
+<h1 align="center">Kula OS</h1>
 
-![Förhandsvisning](docs/forhandsvisning.png)
+<p align="center">
+  Ett Linux-baserat operativsystem för PC med glansig 2000-talskänsla och moderna funktioner:<br>
+  spel, automatiska uppdateringar, säker uppstart och sök direkt i startmenyn.
+</p>
 
-> Skrivbordet har en flytande dock längst ned i mitten: grön startknapp med XP-startmeny, program som förstoras när musen glider över, och klocka. Båda är egna Plasma-widgets under `system_files/usr/share/plasma/plasmoids/`.
+![Skrivbordet i Kula OS](docs/bilder/skrivbord.png)
 
-## Hur det fungerar
+## Så ser det ut
 
-Klassisk OS är en **egen Linux-distribution** byggd som en *bootc-avbildning*, alltså hela operativsystemet beskrivet i en `Containerfile`. GitHub bygger den varje natt. Datorer som kör Klassisk OS laddar ned den nya versionen automatiskt och byter till den vid nästa omstart. Om något går sönder väljer du förra versionen i startmenyn.
+| Uppstart | Inloggning |
+|---|---|
+| ![Uppstartsskärm med Trio-loggan](docs/bilder/uppstart.png) | ![Inloggningsbakgrund](docs/bilder/inloggning.png) |
+
+**Dockan:** grön startknapp, program som förstoras när musen glider över, och klocka.
+
+![Dockan](docs/bilder/docka.png)
+
+- **Startknappen** öppnar en startmeny i två kolumner: fästa och mest använda program till vänster, Mina dokument, Den här datorn, Kontrollpanelen m.m. till höger. Börja skriva för att söka. Windows-tangenten öppnar menyn.
+- **Dockan** visar fästa program och öppna fönster. Högerklicka för att fästa, ta bort eller stänga.
+- **Fönstren** har blå titelrad med röd stängknapp och ljus, varm bakgrund.
+- **Uppstart, inloggning, låsskärm och laddningsskärm** har alla Trio-loggan.
+
+## Moderna funktioner
+
+Kula OS bygger på [Bazzite](https://bazzite.gg) (Fedora Atomic med KDE Plasma) och får därifrån:
+
+| Funktion | Hur |
+|---|---|
+| Spel | Steam, Proton och moderna drivrutiner för AMD, Intel och NVIDIA |
+| Automatiska uppdateringar | Hela systemet byts atomärt, och förra versionen finns kvar att starta om något går fel |
+| Säkerhet | Signerad kärna för Secure Boot, valfri diskkryptering vid installation |
+| Appar | Appbutiken Bazaar (Flathub) |
+| Molnsynk | Nextcloud-klienten, och `rclone` för OneDrive/Google Drive |
+| AI-assistent | Alpaca, som kör språkmodeller lokalt på datorn |
+| Ljud, Wi-Fi, Bluetooth, skrivare | Fungerar direkt, drivrutinerna finns i Linux-kärnan |
+
+## Installera
+
+1. Installera **Bazzite** (KDE-varianten) från [bazzite.gg](https://bazzite.gg). Kryssa i diskkryptering om du vill.
+2. Öppna en terminal och byt till Kula OS med den variant som passar ditt grafikkort:
+
+   | Grafikkort | Kommando |
+   |---|---|
+   | AMD Radeon, Intel | `sudo bootc switch ghcr.io/antonjjjjj/kula-os:latest` |
+   | NVIDIA GTX 16 / RTX | `sudo bootc switch ghcr.io/antonjjjjj/kula-os-nvidia:latest` |
+   | NVIDIA GTX 900 / 1000 | `sudo bootc switch ghcr.io/antonjjjjj/kula-os-nvidia-aldre:latest` |
+
+3. Starta om med `systemctl reboot` och logga in. Första gången sätts utseendet och apparna installeras i bakgrunden.
+
+Osäker på grafikkortet? Kör `kula-grafikkoll`, så säger den vilken variant som passar.
+
+## Hur projektet fungerar
+
+Hela operativsystemet beskrivs i en `Containerfile` och byggs som en *bootc-avbildning*. GitHub Actions bygger den varje natt, och datorer som kör Kula OS hämtar den nya versionen automatiskt.
 
 ```
 Bazzite (Fedora Atomic + KDE Plasma)   ← kärna, drivrutiner, Steam, säkerhet
-        +  system_files/               ← vårt tema, layout, skript
-        =  ghcr.io/<du>/klassisk-os     ← ditt operativsystem
+        +  system_files/               ← Kula OS: tema, dock, startmeny, uppstart
+        =  ghcr.io/antonjjjjj/kula-os  ← färdigt operativsystem
 ```
 
-| Modern funktion | Var den kommer ifrån |
-|---|---|
-| Sök i startmenyn, Meta-tangenten öppnar den | Kickoff (Plasma), plus KRunner med Alt+Mellanslag |
-| Notiscenter, fäst fönster mot kanterna, flera skrivbord | KWin / Plasma (fönsterväxlaren finns i fältet) |
-| Secure Boot, signerad kärna | Bazzite |
-| Diskkryptering (LUKS) | Kryssruta i installationsprogrammet |
-| Automatiska, atomära uppdateringar med rollback | bootc / rpm-ostree |
-| Steam, Proton, GPU-drivrutiner, HDR, VRR, HiDPI | Bazzite + Plasma 6 på Wayland |
-| Molnsynk | Nextcloud-klienten (Flatpak) och `rclone` för OneDrive/Google Drive |
-| AI-assistent | Alpaca, som kör språkmodeller lokalt på din dator (Flatpak) |
-| Appbutik | Discover (Flathub) |
-
-## Projektets filer
-
 ```
-Containerfile                 Vilken bas som används + vad som läggs till
-build_files/build.sh          Körs under bygget (paket, kontroller)
-system_files/                 Kopieras rakt in i operativsystemet
-  usr/share/aurorae/…         Fönsterram: blå titelrad, röd stängknapp
-  usr/share/color-schemes/…   Färgschema (beige fönster, blå markering)
-  usr/share/plasma/…          Aktivitetsfält, standardlayout, utseendepaket
-  usr/share/wallpapers/…      Egen bakgrund "klassisk Himmel"
-  usr/share/klassisk-os/       Startikon och listan med appar
-  usr/bin/klassisk-forsta-start  Sätter temat + installerar appar vid första inloggning
-tools/generera_tema.py        Ritar tema, fält och Trio-loggan – ändra färgerna här
-tools/generera_uppstart.py    Ritar uppstarts- och inloggningsbilderna (kräver rsvg-convert)
-.github/workflows/build.yml   Bygger och publicerar automatiskt
-Justfile                      Kommandon för att bygga och testa lokalt
+Containerfile                     Bas + vad som läggs till
+build_files/build.sh              Körs vid bygget: appbutik, uppstartsskärm, inloggning, låsskärm
+system_files/
+  usr/share/plasma/plasmoids/     Startmenyn (se.kulaos.startmeny) och dockan (se.kulaos.docka)
+  usr/share/plasma/look-and-feel/ Utseendepaket: layout, laddningsskärm
+  usr/share/aurorae/              Fönsterramar
+  usr/share/plymouth/themes/kula/ Uppstartsskärm
+  usr/share/wallpapers/           Bakgrunder: KulaHimmel (skrivbord), KulaInloggning (inloggning/låsskärm)
+  usr/bin/kula-forsta-start       Sätter utseendet vid första inloggningen
+  usr/bin/kula-grafikkoll         Kollar att rätt grafikvariant används
+tools/generera_tema.py            Ritar tema, fält och Trio-loggan
+tools/generera_uppstart.py        Ritar uppstarts- och inloggningsbilderna (kräver rsvg-convert)
+docs/FARDPLAN.md                  Vad som är klart och vad som kommer
 ```
 
-## Kom igång
-
-### Installera på en PC
-1. Installera **Bazzite** (KDE-varianten) från bazzite.gg på datorn. Kryssa i diskkryptering om du vill.
-2. Öppna en terminal och byt till ditt OS:
-   ```bash
-   sudo bootc switch ghcr.io/<ditt-github-namn>/klassisk-os:latest
-   systemctl reboot
-   ```
-3. Logga in. Första gången sätts XP-utseendet och apparna installeras i bakgrunden.
-
-Den här vägen har två fördelar. Bazzites installationsprogram sköter disk, kryptering och Secure Boot-nyckeln åt dig, och du slipper bygga en egen ISO innan grunden är klar.
-
-### Testa lokalt (på en Linux-dator med podman och `just`)
+### Testa lokalt (Linux med podman och `just`)
 ```bash
 just build          # bygg avbildningen
-just vm             # gör output/qcow2/disk.qcow2 att starta i GNOME Boxes / virt-manager
+just vm             # gör en virtuell disk att testa i
 just switch-local   # kör den lokala versionen på datorn du sitter vid
 ```
 
-### Vilken variant ska jag välja?
-GitHub bygger tre varianter varje natt. Välj efter grafikkort i `bootc switch`:
-
-| Grafikkort | Avbildning |
-|---|---|
-| AMD Radeon, Intel (inbyggd eller Arc) | `ghcr.io/antonjjjjj/klassisk-os:latest` |
-| NVIDIA GTX 16-serien och alla RTX | `ghcr.io/antonjjjjj/klassisk-os-nvidia:latest` |
-| NVIDIA GTX 900 / GTX 1000 | `ghcr.io/antonjjjjj/klassisk-os-nvidia-aldre:latest` |
-
-Osäker? Kör `klassisk-grafikkoll` i en terminal. Den känner av grafikkortet och säger vilken variant som passar. Den körs också automatiskt vid första inloggningen och visar en notis om fel variant används.
-
-Ljud, Wi-Fi, Bluetooth och skrivare fungerar likadant i alla varianter. Drivrutinerna finns i Linux-kärnan, och ljudet sköts av PipeWire.
-
-## Ändra utseendet
-- **Färger på fönster och fält:** redigera `FARGER` i `tools/generera_tema.py`, kör `python3 tools/generera_tema.py`.
-- **Färger i program:** `system_files/usr/share/color-schemes/KlassiskBla.colors`.
-- **Aktivitetsfältets innehåll:** `…/look-and-feel/se.klassiskos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js`.
-- **Förinstallerade appar:** `system_files/usr/share/klassisk-os/flatpaks.txt`.
-
 ## Om utseendet
-All grafik är egenritad i XP-*stil*. Inga Microsoft-filer, logotyper, ikoner eller den klassiska bakgrundsbilden används, och så bör det förbli om du vill dela OS:et med andra.
+
+All grafik är egenritad, även loggan **Trio** (tre glänsande kulor). Inga filer, logotyper, ikoner eller bakgrunder från Microsoft används, och namnet innehåller inte "Windows" eller "XP". Kula OS är inte knutet till Microsoft på något sätt.

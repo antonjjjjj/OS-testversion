@@ -1,4 +1,4 @@
-# Färdplan för Klassisk OS
+# Färdplan för Kula OS
 
 ## Fas 1 – Grund (det här projektet, v0.1) ✅
 - [x] bootc-avbildning ovanpå Bazzite med spel, drivrutiner, Secure Boot och automatiska uppdateringar
@@ -41,5 +41,5 @@
 
 ## Kända begränsningar i v0.1
 - Startmenyn fäster program med högerklick (i Alla program/sök) och tar bort fästa med högerklick. En riktig högerklicksmeny kommer senare.
-- Fönsterramens grafik är en första version. Storlekarna i `KlassiskBlarc` kan behöva justeras efter att du sett den på riktigt.
+- Fönsterramens grafik är en första version. Storlekarna i `KulaBlarc` kan behöva justeras efter att du sett den på riktigt.
 - Projektet är inte byggt och testat på en riktig dator ännu. Första steget är `just build` + `just vm`.

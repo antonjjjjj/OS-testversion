@@ -1,4 +1,4 @@
-# Klassisk OS – XP-inspirerat skrivbord ovanpå en modern, atomär Linux-bas.
+# Kula OS – XP-inspirerat skrivbord ovanpå en modern, atomär Linux-bas.
 #
 # Basen är Bazzite (KDE Plasma-varianten) från Universal Blue. Den ger oss
 # direkt: Steam/Proton, moderna GPU-drivrutiner, HiDPI, Wayland, signerad

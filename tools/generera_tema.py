@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genererar all grafik för Klassisk OS-temat som SVG.
+"""Genererar all grafik för Kula OS-temat som SVG.
 
 Ändra färgerna i FARGER och kör:  python3 tools/generera_tema.py
 Allt skrivs till system_files/ så att det följer med nästa bygge.
@@ -52,7 +52,7 @@ def gradient(gid: str, stopp: list[tuple[float, str]], vertikal: bool = True) ->
 
 # ---------------------------------------------------------------------------
 # Fönsterram (Aurorae). Titelradens höjd = TitleEdgeTop + TitleHeight +
-# TitleEdgeBottom i KlassiskBlarc = 4 + 22 + 4 = 30 px.
+# TitleEdgeBottom i KulaBlarc = 4 + 22 + 4 = 30 px.
 # ---------------------------------------------------------------------------
 T = 30   # titelradens höjd
 K = 8    # hörnbredd
@@ -168,7 +168,7 @@ def panel() -> str:
 
 
 def startikon() -> str:
-    """Klassisk OS-loggan "Trio": tre glänsande kulor i blått, grönt och orange."""
+    """Kula OS-loggan "Trio": tre glänsande kulor i blått, grönt och orange."""
     def kula(id, cx, cy, r, ljus, mitt, mork):
         return (f'<radialGradient id="{id}" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="{ljus}"/>'
                 f'<stop offset="0.55" stop-color="{mitt}"/><stop offset="1" stop-color="{mork}"/></radialGradient>',
@@ -220,7 +220,7 @@ def bakgrund(b: int, h: int) -> str:
 
 
 def main() -> None:
-    aur = ROT / "aurorae" / "themes" / "KlassiskBla"
+    aur = ROT / "aurorae" / "themes" / "KulaBla"
     skriv(aur / "decoration.svg", dekoration())
     stang = (F["stang_ljus"], F["stang_mitt"], F["stang_mork"])
     bla = (F["titel_ljus"], F["titel_mitt"], F["titel_mork"])
@@ -229,12 +229,12 @@ def main() -> None:
 
     # Plasma använder olika bilder beroende på om fältet är genomskinligt eller inte,
     # så samma blå bild läggs i alla tre lägena (annars lånas Breezes ljusa).
-    tema = ROT / "plasma" / "desktoptheme" / "KlassiskBla"
+    tema = ROT / "plasma" / "desktoptheme" / "KulaBla"
     for lage in ("", "translucent/", "opaque/"):
         skriv(tema / f"{lage}widgets" / "panel-background.svg", panel())
-    skriv(ROT / "klassisk-os" / "start.svg", startikon())
-    skriv(ROT / "wallpapers" / "KlassiskHimmel" / "contents" / "images" / "1920x1080.svg", bakgrund(1920, 1080))
-    skriv(ROT / "wallpapers" / "KlassiskHimmel" / "contents" / "images" / "3840x2160.svg", bakgrund(3840, 2160))
+    skriv(ROT / "kula-os" / "start.svg", startikon())
+    skriv(ROT / "wallpapers" / "KulaHimmel" / "contents" / "images" / "1920x1080.svg", bakgrund(1920, 1080))
+    skriv(ROT / "wallpapers" / "KulaHimmel" / "contents" / "images" / "3840x2160.svg", bakgrund(3840, 2160))
 
 
 if __name__ == "__main__":
