@@ -1,5 +1,0 @@
-# Appar som installeras vid första inloggningen (en Flatpak-id per rad).
-# Molnsynk
-com.nextcloud.desktopclient.nextcloud
-# Lokal AI-assistent som körs på din egen dator (laddar ned modeller vid behov)
-com.jeffser.Alpaca

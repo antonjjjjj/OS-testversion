@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Klassik OS – första start
-Exec=/usr/bin/klassik-forsta-start
-OnlyShowIn=KDE;
-NoDisplay=true
-X-KDE-autostart-phase=2
