@@ -16,7 +16,10 @@
 - [ ] Knappar i fönsterlistan (`widgets/tasks.svg`) och ljusblå systemfält (`widgets/systemtray`)
 - [ ] Ikonpaket i XP-anda (egenritat, eller ett fritt licensierat tema som utgångspunkt)
 - [ ] Applikationsstil (knappar, flikar, rullister) via Kvantum-tema
-- [ ] Inloggningsskärm (SDDM-tema) och uppstartsskärm (Plymouth)
+- [x] Egen logga "Trio" på startknappen
+- [x] Uppstartsskärm (Plymouth) med Trio och förloppsrad
+- [x] Inloggningsbakgrund i välkomststil (Plasma Login Manager tillåter bara egen bakgrund, inte eget tema)
+- [x] Laddningsskärm efter inloggning (KSplash) med Trio
 - [ ] Ljudschema för start, avslut och notiser (egna ljud)
 
 - [x] **Dock i Mac-stil**: flytande, centrerad, ikoner som förstoras och studsar, prickar för öppna program

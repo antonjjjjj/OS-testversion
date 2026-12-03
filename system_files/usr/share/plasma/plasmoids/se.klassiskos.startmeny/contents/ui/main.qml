@@ -16,6 +16,8 @@ PlasmoidItem {
     id: root
 
     preferredRepresentation: compactRepresentation
+    // Utan detta krymper Plasma knappen till vanlig ikonstorlek i fältet
+    Plasmoid.constraintHints: Plasmoid.CanFillArea
     compactRepresentation: StartKnapp {
         plasmoidItem: root
     }

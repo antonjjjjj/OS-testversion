@@ -20,6 +20,9 @@ kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__
 kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft M
 kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight IAX
 qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || true
+# Laddningsskärm efter inloggning med Trio
+kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
+kwriteconfig6 --file ksplashrc --group KSplash --key Theme se.klassiskos.desktop
 
 # 2. Kolla att rätt variant för grafikkortet används
 /usr/bin/klassisk-grafikkoll --notis || true

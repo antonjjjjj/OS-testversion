@@ -40,7 +40,8 @@ system_files/                 Kopieras rakt in i operativsystemet
   usr/share/wallpapers/…      Egen bakgrund "klassisk Himmel"
   usr/share/klassisk-os/       Startikon och listan med appar
   usr/bin/klassisk-forsta-start  Sätter temat + installerar appar vid första inloggning
-tools/generera_tema.py        Ritar all grafik – ändra färgerna här
+tools/generera_tema.py        Ritar tema, fält och Trio-loggan – ändra färgerna här
+tools/generera_uppstart.py    Ritar uppstarts- och inloggningsbilderna (kräver rsvg-convert)
 .github/workflows/build.yml   Bygger och publicerar automatiskt
 Justfile                      Kommandon för att bygga och testa lokalt
 ```

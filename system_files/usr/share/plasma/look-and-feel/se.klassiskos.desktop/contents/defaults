@@ -21,3 +21,7 @@ cursorTheme=breeze_cursors
 
 [Wallpaper]
 Image=KlassiskHimmel
+
+[ksplashrc][KSplash]
+Engine=KSplashQML
+Theme=se.klassiskos.desktop
