@@ -25,7 +25,10 @@ PlasmoidItem {
     readonly property bool liggande: Plasmoid.formFactor !== PlasmaCore.Types.Vertical
     readonly property real tjocklek: liggande ? height : width
     readonly property real bas: Math.max(16, Math.round(tjocklek * 0.62))
-    readonly property real maxStorlek: Math.min(Math.round(tjocklek * 0.95), Math.round(bas * Plasmoid.configuration.forstoring))
+    // Förstoringen får växa ut ovanför dockan – den del som inte ryms ritas i ett genomskinligt fönster ovanpå
+    readonly property real maxStorlek: Math.round(bas * Plasmoid.configuration.forstoring)
+    readonly property real ikonMarginal: Math.round(tjocklek * 0.14)
+    readonly property real overhojd: Math.max(0, Math.ceil(maxStorlek + ikonMarginal + bas * 0.4 - tjocklek))
     readonly property real avstand: Math.round(bas * 0.18)
     readonly property real rackvidd: bas * 2.6        // hur långt förstoringen sprider sig
 
@@ -147,6 +150,74 @@ PlasmoidItem {
         }
     }
 
+    // --- Förstoring ovanför dockan --------------------------------------------------
+    // Fältet kan bara rita inom sin egen höjd. Därför ritas den del av en förstorad
+    // ikon som sticker upp i ett genomskinligt fönster precis ovanför dockan.
+    // Fönstret tar aldrig emot klick (outputOnly), så det stör inget under.
+    readonly property bool visaOverlag: liggande && overhojd > 0 && (mus >= 0 || drojOverlag.running || studsar > 0)
+    property int studsar: 0
+
+    Timer {
+        id: drojOverlag
+        interval: 250
+    }
+    onMusChanged: if (mus < 0) drojOverlag.restart()
+
+    PlasmaCore.Dialog {
+        id: overlag
+        visualParent: docka
+        location: Plasmoid.location
+        type: PlasmaCore.Dialog.Tooltip
+        flags: Qt.WindowDoesNotAcceptFocus | Qt.WindowStaysOnTopHint
+        outputOnly: true
+        backgroundHints: PlasmaCore.Dialog.NoBackground
+        hideOnWindowDeactivate: false
+        visible: docka.visaOverlag
+
+        mainItem: Item {
+            id: overlagYta
+            width: Math.max(1, docka.width)
+            height: Math.max(1, docka.overhojd)
+
+            // Räknas upp varje bildruta medan fönstret syns, så ikonerna följer med exakt
+            property int ruta: 0
+            FrameAnimation {
+                running: overlag.visible
+                onTriggered: overlagYta.ruta++
+            }
+
+            Repeater {
+                model: rad.count
+                delegate: Kirigami.Icon {
+                    required property int index
+                    readonly property Item kalla: {
+                        overlagYta.ruta;
+                        const p = rad.itemAt(index);
+                        return p ? p.ikonItem : null;
+                    }
+                    readonly property point lage: {
+                        overlagYta.ruta;
+                        if (!kalla || !overlag.visible) {
+                            return Qt.point(0, 0);
+                        }
+                        const g = kalla.mapToGlobal(0, 0);
+                        const o = overlagYta.mapToGlobal(0, 0);
+                        return Qt.point(g.x - o.x, g.y - o.y);
+                    }
+                    x: lage.x
+                    y: lage.y
+                    width: kalla ? kalla.width : 0
+                    height: kalla ? kalla.height : 0
+                    source: kalla ? kalla.source : ""
+                    active: kalla ? kalla.active : false
+                    opacity: kalla ? kalla.opacity : 1
+                    // Bara de ikoner som faktiskt sticker upp behöver ritas här
+                    visible: kalla !== null && lage.y < overlagYta.height
+                }
+            }
+        }
+    }
+
     // --- Själva dockan ------------------------------------------------------------
     MouseArea {
         id: musYta
@@ -179,6 +250,7 @@ PlasmoidItem {
 
                     required property int index
                     required property var model
+                    property alias ikonItem: ikon
 
                     // Avstånd från musen till ikonens "vilo-mitt" (stabilt, hoppar inte)
                     readonly property real mitt: index * (docka.bas + docka.avstand) + (docka.bas + docka.avstand) / 2
@@ -202,6 +274,8 @@ PlasmoidItem {
                     SequentialAnimation {
                         id: studsAnimation
                         loops: 2
+                        onStarted: docka.studsar++
+                        onStopped: docka.studsar = Math.max(0, docka.studsar - 1)
                         NumberAnimation { target: plats; property: "studs"; to: docka.bas * 0.35; duration: 220; easing.type: Easing.OutQuad }
                         NumberAnimation { target: plats; property: "studs"; to: 0; duration: 260; easing.type: Easing.OutBounce }
                     }
@@ -212,7 +286,7 @@ PlasmoidItem {
                         height: plats.storlek
                         anchors.horizontalCenter: docka.liggande ? parent.horizontalCenter : undefined
                         anchors.bottom: docka.liggande ? parent.bottom : undefined
-                        anchors.bottomMargin: docka.liggande ? Math.round(docka.tjocklek * 0.14) + plats.studs : 0
+                        anchors.bottomMargin: docka.liggande ? docka.ikonMarginal + plats.studs : 0
                         anchors.verticalCenter: docka.liggande ? undefined : parent.verticalCenter
                         anchors.right: docka.liggande ? undefined : parent.right
                         anchors.rightMargin: docka.liggande ? 0 : Math.round(docka.tjocklek * 0.14) + plats.studs

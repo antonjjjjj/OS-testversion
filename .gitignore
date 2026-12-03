@@ -2,3 +2,7 @@ output/
 __pycache__/
 *.qcow2
 *.iso
+
+# Privat signeringsnyckel – får ALDRIG läggas upp på GitHub
+cosign.key
+*.key

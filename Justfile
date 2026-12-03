@@ -28,3 +28,17 @@ check:
     bash -n build_files/build.sh
     bash -n system_files/usr/bin/kula-forsta-start
     for f in $(find system_files -name '*.svg'); do xmllint --noout "$f"; done
+
+# Bygg en installations-ISO av den publicerade avbildningen (t.ex. `just iso kula-os-nvidia`)
+iso variant="kula-os":
+    mkdir -p output
+    sed "s|AVBILDNING|ghcr.io/antonjjjjj/{{variant}}:latest|g" disk_config/iso.toml > output/iso.toml
+    sudo podman pull ghcr.io/antonjjjjj/{{variant}}:latest
+    sudo podman run --rm -it --privileged \
+        --security-opt label=type:unconfined_t \
+        -v ./output:/output \
+        -v ./output/iso.toml:/config.toml:ro \
+        -v /var/lib/containers/storage:/var/lib/containers/storage \
+        {{bib}} --type anaconda-iso --rootfs btrfs --use-librepo=True \
+        ghcr.io/antonjjjjj/{{variant}}:latest
+    @echo "Klar: output/bootiso/install.iso"

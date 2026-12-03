@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Ser till att datorn hämtar uppdateringar från rätt Kula OS-avbildning på GitHub.
+# Behövs efter installation från ISO, där systemet annars kan peka på ISO:ns
+# inbyggda kopia i stället för registret. Körs en gång (tills det lyckats).
+set -uo pipefail
+
+AGARE=antonjjjjj
+KLAR=/var/lib/kula-os/uppdateringskalla-klar
+
+case "$(cat /usr/share/kula-os/variant 2>/dev/null)" in
+    nvidia)       NAMN=kula-os-nvidia ;;
+    nvidia-aldre) NAMN=kula-os-nvidia-aldre ;;
+    *)            NAMN=kula-os ;;
+esac
+ONSKAD="ghcr.io/${AGARE}/${NAMN}:latest"
+
+STATUS=$(bootc status --format json 2>/dev/null) || { echo "bootc status misslyckades"; exit 1; }
+NUVARANDE=$(jq -r '.status.booted.image.image.image // empty' <<<"$STATUS")
+TRANSPORT=$(jq -r '.status.booted.image.image.transport // empty' <<<"$STATUS")
+echo "Nuvarande: ${TRANSPORT}:${NUVARANDE}  Önskad: registry:${ONSKAD}"
+
+if [[ "$TRANSPORT" == "registry" && "$NUVARANDE" == ghcr.io/${AGARE}/kula-os* ]]; then
+    echo "Redan kopplad till GitHub."
+else
+    # Stegar in en ny version från registret – aktiveras vid nästa omstart.
+    FLAGGOR=(--transport registry)
+    # Finns signeringsnyckeln kräver vi signerade uppdateringar från början
+    [[ -f /etc/pki/containers/kula-os.pub ]] && FLAGGOR+=(--enforce-container-sigpolicy)
+    bootc switch "${FLAGGOR[@]}" "$ONSKAD" || { echo "Kunde inte byta (ingen nätverksanslutning?) – försöker igen nästa start"; exit 1; }
+fi
+
+mkdir -p "$(dirname "$KLAR")"
+touch "$KLAR"

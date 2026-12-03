@@ -25,6 +25,16 @@ kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.k
 kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
     --group General --key Image "file:///usr/share/wallpapers/KulaInloggning/"
 
+# Ikoner och ljud i Trio-stil
+kwriteconfig6 --file kdeglobals --group Icons --key Theme Kula
+kwriteconfig6 --file kdeglobals --group Sounds --key Theme kula
+kwriteconfig6 --file kdeglobals --group Sounds --key Enable true
+# Spela Trio-motivet vid inloggning och utloggning
+kwriteconfig6 --file plasma_workspace.notifyrc --group Event/startkde --key Action Sound
+kwriteconfig6 --file plasma_workspace.notifyrc --group Event/startkde --key Sound desktop-login
+kwriteconfig6 --file plasma_workspace.notifyrc --group Event/exitkde --key Action Sound
+kwriteconfig6 --file plasma_workspace.notifyrc --group Event/exitkde --key Sound desktop-logout
+
 # Laddningsskärm efter inloggning med Trio
 kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
 kwriteconfig6 --file ksplashrc --group KSplash --key Theme se.kulaos.desktop

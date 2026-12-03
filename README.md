@@ -22,9 +22,13 @@
 ![Dockan](docs/bilder/docka.png)
 
 - **Startknappen** öppnar en startmeny i två kolumner: fästa och mest använda program till vänster, Mina dokument, Den här datorn, Kontrollpanelen m.m. till höger. Börja skriva för att söka. Windows-tangenten öppnar menyn.
-- **Dockan** visar fästa program och öppna fönster. Högerklicka för att fästa, ta bort eller stänga.
+- **Dockan** visar fästa program och öppna fönster. Ikonerna förstoras och växer ut ovanför dockan när musen glider över, som i macOS. Högerklicka för att fästa, ta bort eller stänga.
 - **Fönstren** har blå titelrad med röd stängknapp och ljus, varm bakgrund.
 - **Uppstart, inloggning, låsskärm och laddningsskärm** har alla Trio-loggan.
+- **Ikonpaketet Kula**: glansiga mappar, dator, papperskorg och nätverk i samma stil (övriga ikoner från Breeze).
+- **Ljudtemat Kula**: mjuka, glasiga ljud byggda på Trio-motivet – tre stigande toner vid inloggning.
+
+![Ikonpaketet Kula](docs/bilder/ikoner.png)
 
 ## Moderna funktioner
 
@@ -42,18 +46,41 @@ Kula OS bygger på [Bazzite](https://bazzite.gg) (Fedora Atomic med KDE Plasma) 
 
 ## Installera
 
-1. Installera **Bazzite** (KDE-varianten) från [bazzite.gg](https://bazzite.gg). Kryssa i diskkryptering om du vill.
-2. Öppna en terminal och byt till Kula OS med den variant som passar ditt grafikkort:
+### Från installations-ISO (enklast)
+1. Gå till **Actions → Bygg installations-ISO → Run workflow** och välj variant efter grafikkort:
+   `kula-os` (AMD/Intel), `kula-os-nvidia` (GTX 16/RTX) eller `kula-os-nvidia-aldre` (GTX 900/1000).
+2. När körningen är klar (ca 30–60 min) laddar du ned ISO:n under **Artifacts** längst ned på sidan.
+3. Skriv den till ett USB-minne med t.ex. [Fedora Media Writer](https://fedoraproject.org/workstation/download) eller balenaEtcher, och starta datorn från det.
+4. Installationen frågar själv efter språk, disk, eventuell kryptering och användare – inget installeras utan att du väljer disk.
 
-   | Grafikkort | Kommando |
-   |---|---|
-   | AMD Radeon, Intel | `sudo bootc switch ghcr.io/antonjjjjj/kula-os:latest` |
-   | NVIDIA GTX 16 / RTX | `sudo bootc switch ghcr.io/antonjjjjj/kula-os-nvidia:latest` |
-   | NVIDIA GTX 900 / 1000 | `sudo bootc switch ghcr.io/antonjjjjj/kula-os-nvidia-aldre:latest` |
+Efter installationen kopplar Kula OS automatiskt in sig på uppdateringarna här på GitHub.
 
-3. Starta om med `systemctl reboot` och logga in. Första gången sätts utseendet och apparna installeras i bakgrunden.
-
+### Från en befintlig Bazzite-installation
+```bash
+sudo bootc switch ghcr.io/antonjjjjj/kula-os:latest            # AMD Radeon, Intel
+sudo bootc switch ghcr.io/antonjjjjj/kula-os-nvidia:latest     # NVIDIA GTX 16 / RTX
+sudo bootc switch ghcr.io/antonjjjjj/kula-os-nvidia-aldre:latest  # NVIDIA GTX 900 / 1000
+systemctl reboot
+```
 Osäker på grafikkortet? Kör `kula-grafikkoll`, så säger den vilken variant som passar.
+
+## Signerade uppdateringar
+
+Avbildningarna kan signeras med [cosign](https://docs.sigstore.dev/), så att datorerna kontrollerar att varje uppdatering verkligen kommer härifrån. Så slår du på det (en gång):
+
+1. Installera cosign på Windows: `winget install sigstore.cosign`
+2. Skapa ett nyckelpar i repo-mappen: `cosign generate-key-pair` (lösenord kan lämnas tomt).
+   Du får `cosign.key` (**hemlig** – läggs aldrig upp, den stoppas av `.gitignore`) och `cosign.pub` (publik).
+3. På GitHub: **Settings → Secrets and variables → Actions → New repository secret**
+   - Namn `SIGNING_SECRET`, värde: hela innehållet i `cosign.key`.
+   - Satte du ett lösenord: lägg det också som `COSIGN_PASSWORD`.
+4. Kopiera `cosign.pub` till `system_files/etc/pki/containers/kula-os.pub` (och gärna till repots rot), committa och pusha.
+5. När nästa bygge är klart: byt en gång till signerat läge på varje dator:
+   ```bash
+   sudo bootc switch --enforce-container-sigpolicy ghcr.io/antonjjjjj/kula-os:latest
+   ```
+
+Spara `cosign.key` säkert (t.ex. i en lösenordshanterare). Tappar du den måste du skapa ett nytt par och byta nyckel i avbildningen.
 
 ## Hur projektet fungerar
 
@@ -76,8 +103,14 @@ system_files/
   usr/share/wallpapers/           Bakgrunder: KulaHimmel (skrivbord), KulaInloggning (inloggning/låsskärm)
   usr/bin/kula-forsta-start       Sätter utseendet vid första inloggningen
   usr/bin/kula-grafikkoll         Kollar att rätt grafikvariant används
+  usr/share/icons/Kula/           Ikonpaket
+  usr/share/sounds/kula/          Ljudtema
+  usr/libexec/kula-uppdateringskalla  Kopplar nyinstallerade datorer till uppdateringarna
 tools/generera_tema.py            Ritar tema, fält och Trio-loggan
 tools/generera_uppstart.py        Ritar uppstarts- och inloggningsbilderna (kräver rsvg-convert)
+tools/generera_ikoner.py          Ritar ikonpaketet Kula
+tools/generera_ljud.py            Komponerar ljudtemat Kula (kräver numpy och ffmpeg)
+disk_config/iso.toml              Inställningar för installations-ISO:n (interaktiv installation)
 docs/FARDPLAN.md                  Vad som är klart och vad som kommer
 ```
 
@@ -86,6 +119,7 @@ docs/FARDPLAN.md                  Vad som är klart och vad som kommer
 just build          # bygg avbildningen
 just vm             # gör en virtuell disk att testa i
 just switch-local   # kör den lokala versionen på datorn du sitter vid
+just iso            # bygg installations-ISO (t.ex. `just iso kula-os-nvidia`)
 ```
 
 ## Om utseendet

@@ -12,7 +12,7 @@
     </entry>
     <entry name="forstoring" type="Double">
       <label>Hur mycket ikonerna förstoras (1.0 = ingen förstoring).</label>
-      <default>1.55</default>
+      <default>1.9</default>
     </entry>
   </group>
 </kcfg>

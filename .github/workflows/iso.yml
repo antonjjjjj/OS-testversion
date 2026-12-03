@@ -1,0 +1,73 @@
+# Bygger en installations-ISO av Kula OS. Körs manuellt:
+# Actions → "Bygg installations-ISO" → Run workflow → välj variant.
+# ISO:n hamnar som nedladdningsbar fil (artifact) längst ned på körningens sida.
+name: Bygg installations-ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Vilken variant?"
+        required: true
+        default: kula-os
+        type: choice
+        options:
+          - kula-os
+          - kula-os-nvidia
+          - kula-os-nvidia-aldre
+
+jobs:
+  iso:
+    name: ISO för ${{ inputs.variant }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      AVBILDNING: ghcr.io/${{ github.repository_owner }}/${{ inputs.variant }}:latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # ISO-bygget behöver mycket plats: rensa och lägg containerlagringen på /mnt
+      - name: Frigör diskutrymme
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache \
+                      /usr/local/share/boost /usr/share/swift /usr/local/.ghcup
+          sudo docker image prune --all --force || true
+          sudo mkdir -p /mnt/containers /mnt/utdata
+          sudo rm -rf /var/lib/containers && sudo ln -s /mnt/containers /var/lib/containers
+          df -h / /mnt
+
+      - name: Förbered inställningar
+        run: sed "s|AVBILDNING|${AVBILDNING}|g" disk_config/iso.toml > /tmp/iso.toml && cat /tmp/iso.toml
+
+      - name: Hämta avbildningen
+        run: sudo podman pull "${AVBILDNING}"
+
+      - name: Bygg ISO
+        run: |
+          sudo podman run --rm --privileged \
+            --security-opt label=type:unconfined_t \
+            -v /mnt/utdata:/output \
+            -v /tmp/iso.toml:/config.toml:ro \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            quay.io/centos-bootc/bootc-image-builder:latest \
+            --type anaconda-iso --rootfs btrfs --use-librepo=True \
+            "${AVBILDNING}"
+
+      - name: Namnge och räkna kontrollsumma
+        run: |
+          cd /mnt/utdata
+          sudo mv bootiso/install.iso "${{ inputs.variant }}.iso"
+          sudo sha256sum "${{ inputs.variant }}.iso" | sudo tee "${{ inputs.variant }}.iso.sha256"
+          sudo chmod a+r *.iso*
+          ls -lh
+
+      - name: Ladda upp ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.variant }}-iso
+          path: |
+            /mnt/utdata/${{ inputs.variant }}.iso
+            /mnt/utdata/${{ inputs.variant }}.iso.sha256
+          retention-days: 14
+          compression-level: 0

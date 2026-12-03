@@ -1,0 +1,15 @@
+[Unit]
+Description=Koppla Kula OS till uppdateringar från GitHub
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/kula-os/uppdateringskalla-klar
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/kula-uppdateringskalla
+# Försök igen om nätverket inte var redo
+Restart=on-failure
+RestartSec=5min
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+[Icon Theme]
+Name=Kula
+Comment=Glansiga ikoner i Trio-stil för Kula OS (övriga ikoner från Breeze)
+Inherits=breeze,hicolor
+Example=folder
+Directories=places/scalable,devices/scalable,apps/scalable
+
+[places/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Context=Places
+Type=Scalable
+
+[devices/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Context=Devices
+Type=Scalable
+
+[apps/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Context=Applications
+Type=Scalable

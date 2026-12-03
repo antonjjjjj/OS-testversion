@@ -14,16 +14,16 @@
 - [x] **Grön startknapp**: egen Plasma-widget (QML) som ritar den rundade gröna knappen och öppnar Kickoff/egen meny
 - [x] **Startmeny i två kolumner**: vänster = fästa appar + senast använda, höger = Mina dokument, Mina bilder, Den här datorn, Kontrollpanelen, plus sökrutan längst ned. Byggs som egen QML-widget eller som ett tema för Kickoff.
 - [ ] Knappar i fönsterlistan (`widgets/tasks.svg`) och ljusblå systemfält (`widgets/systemtray`)
-- [ ] Ikonpaket i XP-anda (egenritat, eller ett fritt licensierat tema som utgångspunkt)
+- [x] Ikonpaket "Kula" (egenritade mappar, dator, papperskorg, nätverk; resten från Breeze)
 - [ ] Applikationsstil (knappar, flikar, rullister) via Kvantum-tema
 - [x] Egen logga "Trio" på startknappen
 - [x] Uppstartsskärm (Plymouth) med Trio och förloppsrad
 - [x] Inloggningsbakgrund i välkomststil (Plasma Login Manager tillåter bara egen bakgrund, inte eget tema)
 - [x] Laddningsskärm efter inloggning (KSplash) med Trio
-- [ ] Ljudschema för start, avslut och notiser (egna ljud)
+- [x] Ljudtema "Kula" med Trio-motivet (inloggning, utloggning, notiser, fel, USB m.m.)
 
 - [x] **Dock i Mac-stil**: flytande, centrerad, ikoner som förstoras och studsar, prickar för öppna program
-- [ ] Låta förstoringen växa ut ovanför dockan (kräver ett eget genomskinligt fönster)
+- [x] Förstoringen växer ut ovanför dockan (genomskinligt överlägg som inte tar emot klick)
 
 ## Fas 3 – Moderna funktioner med XP-skal
 - [ ] "Kontrollpanelen": en ingång i startmenyn som öppnar Systeminställningar i kategorivy
@@ -34,8 +34,9 @@
 - [ ] Välkomstguide vid första start (språk, konton, appar, moln)
 
 ## Fas 4 – Egen distribution på riktigt
-- [ ] Signera avbildningen med **cosign** och byt till `ostree-image-signed:` vid switch
-- [ ] Egen installations-ISO (Titanoboa eller `bootc-image-builder --type bootc-installer`) så att man slipper installera Bazzite först
+- [x] Signering med **cosign** (slås på med hemligheten SIGNING_SECRET, se README)
+- [x] Egen installations-ISO (interaktiv Anaconda via bootc-image-builder, byggs i Actions)
+- [ ] Live-ISO där man kan prova Kula OS innan installation
 - [ ] Eget namn och egen logga i `/usr/lib/os-release` och på uppstartsskärmen
 - [ ] Hemsida + nedladdningssida
 

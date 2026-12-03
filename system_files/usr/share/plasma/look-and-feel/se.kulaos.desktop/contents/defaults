@@ -5,7 +5,7 @@ ColorScheme=KulaBla
 widgetStyle=Breeze
 
 [kdeglobals][Icons]
-Theme=breeze
+Theme=Kula
 
 [plasmarc][Theme]
 name=KulaBla
@@ -25,3 +25,7 @@ Image=KulaHimmel
 [ksplashrc][KSplash]
 Engine=KSplashQML
 Theme=se.kulaos.desktop
+
+[kdeglobals][Sounds]
+Theme=kula
+Enable=true

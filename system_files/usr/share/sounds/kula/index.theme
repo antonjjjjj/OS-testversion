@@ -1,0 +1,8 @@
+[Sound Theme]
+Name=Kula
+Comment=Mjuka, glasiga ljud byggda på Trio-motivet
+Inherits=ocean,freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

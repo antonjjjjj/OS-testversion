@@ -74,8 +74,25 @@ kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --key WallpaperPlu
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
     --group General --key Image "file://$INLOGG_PAKET"
 
+# --- Signerade uppdateringar ------------------------------------------------
+# Om den publika nyckeln finns i avbildningen talar vi om för systemet att
+# Kula OS-avbildningar måste vara signerade med den. Kontrollen gäller datorer
+# som bytt med --enforce-container-sigpolicy (se README).
+if [[ -f /etc/pki/containers/kula-os.pub ]] && command -v jq >/dev/null; then
+    POLICY=/etc/containers/policy.json
+    jq --arg r "ghcr.io/antonjjjjj" \
+       '.transports.docker[$r] = [{"type":"sigstoreSigned","keyPath":"/etc/pki/containers/kula-os.pub","signedIdentity":{"type":"matchRepository"}}]' \
+       "$POLICY" > /tmp/policy.json && mv /tmp/policy.json "$POLICY"
+    mkdir -p /etc/containers/registries.d
+    printf 'docker:\n  ghcr.io/antonjjjjj:\n    use-sigstore-attachments: true\n' > /etc/containers/registries.d/kula-os.yaml
+    echo "Signeringspolicy: på"
+else
+    echo "Signeringspolicy: av (ingen publik nyckel i system_files/etc/pki/containers/kula-os.pub)"
+fi
+
 # --- Rättigheter på våra skript --------------------------------------------
-chmod 0755 /usr/bin/kula-forsta-start /usr/bin/kula-grafikkoll
+chmod 0755 /usr/bin/kula-forsta-start /usr/bin/kula-grafikkoll /usr/libexec/kula-uppdateringskalla
+systemctl enable kula-uppdateringskalla.service
 
 # --- Kontroll: temat finns där det ska ------------------------------------
 test -f /usr/share/plasma/look-and-feel/se.kulaos.desktop/metadata.json
@@ -84,6 +101,10 @@ test -f /usr/share/color-schemes/KulaBla.colors
 test -f /usr/share/plasma/plasmoids/se.kulaos.startmeny/contents/ui/main.qml
 test -f /usr/share/plasma/plasmoids/se.kulaos.docka/contents/ui/main.qml
 test -f /usr/share/plymouth/themes/kula/kula.plymouth
+test -f /usr/share/icons/Kula/index.theme
+test -f /usr/share/sounds/kula/stereo/desktop-login.oga
+# Uppdatera ikoncachen för det nya ikonpaketet
+gtk-update-icon-cache -f /usr/share/icons/Kula 2>/dev/null || true
 test -f /usr/share/plasma/look-and-feel/se.kulaos.desktop/contents/splash/Splash.qml
 
 # Städa

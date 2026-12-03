@@ -12,6 +12,8 @@ on:
 
 env:
   IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
+  # Signering slås på automatiskt när hemligheten SIGNING_SECRET finns (se README)
+  HAR_NYCKEL: ${{ secrets.SIGNING_SECRET != '' }}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -77,6 +79,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publicera
+        id: publicera
         if: github.event_name != 'pull_request'
         uses: redhat-actions/push-to-registry@v2
         with:
@@ -84,5 +87,19 @@ jobs:
           tags: ${{ steps.build.outputs.tags }}
           registry: ${{ env.IMAGE_REGISTRY }}
 
-      # Nästa steg (se docs/FARDPLAN.md): signera med cosign så att datorerna
-      # kan verifiera att uppdateringen verkligen kommer från dig.
+      # --- Signering med cosign: datorerna kan då kontrollera att uppdateringen
+      #     verkligen kommer härifrån och inte har ändrats på vägen.
+      - name: Installera cosign
+        if: github.event_name != 'pull_request' && env.HAR_NYCKEL == 'true'
+        uses: sigstore/cosign-installer@v3
+
+      - name: Signera avbildningen
+        if: github.event_name != 'pull_request' && env.HAR_NYCKEL == 'true'
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          COSIGN_EXPERIMENTAL: "false"
+        run: |
+          cosign login ghcr.io -u "${{ github.actor }}" -p "${{ secrets.GITHUB_TOKEN }}"
+          cosign sign -y --key env://COSIGN_PRIVATE_KEY \
+            "${IMAGE_REGISTRY}/${{ matrix.image_name }}@${{ steps.publicera.outputs.digest }}"
