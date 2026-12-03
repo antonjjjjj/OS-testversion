@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Klassisk OS"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Grön startknapp och startmeny i XP-stil med sök, favoriter och genvägar",
+        "Icon": "start-here-kde",
+        "Id": "se.klassiskos.startmeny",
+        "License": "GPL-2.0+",
+        "Name": "Klassisk startmeny",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

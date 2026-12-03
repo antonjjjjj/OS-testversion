@@ -11,8 +11,8 @@
 **Testa:** bygg, kör i VM, justera färger och storlekar tills det känns rätt.
 
 ## Fas 2 – Det riktiga XP-känslan
-- [ ] **Grön startknapp**: egen Plasma-widget (QML) som ritar den rundade gröna knappen och öppnar Kickoff/egen meny
-- [ ] **Startmeny i två kolumner**: vänster = fästa appar + senast använda, höger = Mina dokument, Mina bilder, Den här datorn, Kontrollpanelen, plus sökrutan längst ned. Byggs som egen QML-widget eller som ett tema för Kickoff.
+- [x] **Grön startknapp**: egen Plasma-widget (QML) som ritar den rundade gröna knappen och öppnar Kickoff/egen meny
+- [x] **Startmeny i två kolumner**: vänster = fästa appar + senast använda, höger = Mina dokument, Mina bilder, Den här datorn, Kontrollpanelen, plus sökrutan längst ned. Byggs som egen QML-widget eller som ett tema för Kickoff.
 - [ ] Knappar i fönsterlistan (`widgets/tasks.svg`) och ljusblå systemfält (`widgets/systemtray`)
 - [ ] Ikonpaket i XP-anda (egenritat, eller ett fritt licensierat tema som utgångspunkt)
 - [ ] Applikationsstil (knappar, flikar, rullister) via Kvantum-tema
@@ -34,6 +34,6 @@
 - [ ] Hemsida + nedladdningssida
 
 ## Kända begränsningar i v0.1
-- Startknappen är Kickoff med vår ikon och texten "start" på det blå fältet, inte den gröna knappen. Det kommer i fas 2.
+- Startmenyn fäster program med högerklick (i Alla program/sök) och tar bort fästa med högerklick. En riktig högerklicksmeny kommer senare.
 - Fönsterramens grafik är en första version. Storlekarna i `KlassiskBlarc` kan behöva justeras efter att du sett den på riktigt.
 - Projektet är inte byggt och testat på en riktig dator ännu. Första steget är `just build` + `just vm`.

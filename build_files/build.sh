@@ -19,6 +19,7 @@ chmod 0755 /usr/bin/klassisk-forsta-start /usr/bin/klassisk-grafikkoll
 test -f /usr/share/plasma/look-and-feel/se.klassiskos.desktop/metadata.json
 test -f /usr/share/aurorae/themes/KlassiskBla/decoration.svg
 test -f /usr/share/color-schemes/KlassiskBla.colors
+test -f /usr/share/plasma/plasmoids/se.klassiskos.startmeny/contents/ui/main.qml
 
 # Städa
 dnf5 clean all

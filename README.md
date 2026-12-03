@@ -4,7 +4,7 @@ Ett operativsystem för PC med ett XP-inspirerat skrivbord och allt man förvän
 
 ![Förhandsvisning](docs/forhandsvisning.png)
 
-> Förhandsvisningen visar målbilden. Version 0.1 ger blå fönster, färger, bakgrund och ett aktivitetsfält längst ned. Den gröna, runda startknappen kommer i fas 2 (se [docs/FARDPLAN.md](docs/FARDPLAN.md)).
+> Startknappen och XP-startmenyn är en egen Plasma-widget: `system_files/usr/share/plasma/plasmoids/se.klassiskos.startmeny`.
 
 ## Hur det fungerar
 

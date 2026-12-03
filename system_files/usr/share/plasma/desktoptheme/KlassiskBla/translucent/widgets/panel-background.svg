@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="30" viewBox="0 0 28 30">
+  <defs><linearGradient id="falt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C8CF3"/><stop offset="0.08" stop-color="#245EDB"/><stop offset="0.9" stop-color="#245EDB"/><stop offset="1" stop-color="#1941A5"/></linearGradient></defs>
+    <rect id="topleft" x="0" y="0" width="4" height="4" fill="url(#falt)"/>
+  <rect id="top" x="4" y="0" width="20" height="4" fill="url(#falt)"/>
+  <rect id="topright" x="24" y="0" width="4" height="4" fill="url(#falt)"/>
+  <rect id="left" x="0" y="4" width="4" height="22" fill="url(#falt)"/>
+  <rect id="center" x="4" y="4" width="20" height="22" fill="url(#falt)"/>
+  <rect id="right" x="24" y="4" width="4" height="22" fill="url(#falt)"/>
+  <rect id="bottomleft" x="0" y="26" width="4" height="4" fill="url(#falt)"/>
+  <rect id="bottom" x="4" y="26" width="20" height="4" fill="url(#falt)"/>
+  <rect id="bottomright" x="24" y="26" width="4" height="4" fill="url(#falt)"/>
+  <rect id="hint-compose-over-border" x="0" y="0" width="1" height="1" fill="none"/>
+</svg>

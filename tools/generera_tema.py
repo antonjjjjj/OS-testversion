@@ -210,7 +210,11 @@ def main() -> None:
     for namn, symbol in SYMBOLER.items():
         skriv(aur / f"{namn}.svg", knapp(symbol, *(stang if namn == "close" else bla)))
 
-    skriv(ROT / "plasma" / "desktoptheme" / "KlassiskBla" / "widgets" / "panel-background.svg", panel())
+    # Plasma använder olika bilder beroende på om fältet är genomskinligt eller inte,
+    # så samma blå bild läggs i alla tre lägena (annars lånas Breezes ljusa).
+    tema = ROT / "plasma" / "desktoptheme" / "KlassiskBla"
+    for lage in ("", "translucent/", "opaque/"):
+        skriv(tema / f"{lage}widgets" / "panel-background.svg", panel())
     skriv(ROT / "klassisk-os" / "start.svg", startikon())
     skriv(ROT / "wallpapers" / "KlassiskHimmel" / "contents" / "images" / "1920x1080.svg", bakgrund(1920, 1080))
     skriv(ROT / "wallpapers" / "KlassiskHimmel" / "contents" / "images" / "3840x2160.svg", bakgrund(3840, 2160))

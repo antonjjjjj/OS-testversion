@@ -8,12 +8,8 @@ panel.alignment = "left";
 try { panel.floating = false; } catch (e) {}
 try { panel.lengthMode = "fill"; } catch (e) {}
 
-// Startmeny – Kickoff har inbyggd sökning (börja bara skriva)
-var start = panel.addWidget("org.kde.plasma.kickoff");
-start.currentConfigGroup = ["General"];
-start.writeConfig("icon", "/usr/share/klassisk-os/start.svg");
-start.writeConfig("menuLabel", "start");
-start.writeConfig("favoritesPortedToKAstats", true);
+// Grön startknapp med XP-startmeny (egen widget, se plasmoids/se.klassiskos.startmeny)
+panel.addWidget("se.klassiskos.startmeny");
 
 // Snabbstart, som i XP
 var snabb = panel.addWidget("org.kde.plasma.icontasks");
