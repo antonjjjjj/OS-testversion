@@ -12,6 +12,15 @@ dnf5 install -y \
 # --- Vilken grafikvariant det här är (läses av klassisk-grafikkoll) -------
 echo "${VARIANT:-amd-intel}" > /usr/share/klassisk-os/variant
 
+# --- Appbutik: Bazzite använder Bazaar i stället för KDE Discover ---------
+# Leta upp rätt programfil och skriv in den i dockan och startmenyn.
+APPBUTIK=$(ls /usr/share/applications | grep -i -m1 'bazaar.*\.desktop$' || true)
+if [[ -z "$APPBUTIK" ]]; then
+    APPBUTIK=$(ls /usr/share/applications | grep -i -m1 'discover.*\.desktop$' || echo io.github.kolunmi.Bazaar.desktop)
+fi
+echo "Appbutik: $APPBUTIK"
+grep -rl APPBUTIK /usr/share/plasma/plasmoids/se.klassiskos.* | xargs -r sed -i "s|APPBUTIK|${APPBUTIK}|g"
+
 # --- Rättigheter på våra skript --------------------------------------------
 chmod 0755 /usr/bin/klassisk-forsta-start /usr/bin/klassisk-grafikkoll
 

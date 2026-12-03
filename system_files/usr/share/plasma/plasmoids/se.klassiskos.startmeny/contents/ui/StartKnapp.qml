@@ -15,7 +15,7 @@ MouseArea {
     required property PlasmoidItem plasmoidItem
 
     // Knappens höjd: följer fältet men stannar på en rimlig storlek
-    readonly property real hojd: Math.max(22, Math.min(height - 6, Kirigami.Units.gridUnit * 2.1))
+    readonly property real hojd: Math.max(22, Math.min(height - 4, Kirigami.Units.gridUnit * 2.4))
     readonly property bool oppen: plasmoidItem.expanded
 
     Layout.minimumWidth: Math.round(hojd * 3.2) + 4
@@ -64,7 +64,7 @@ MouseArea {
 
             Kirigami.Icon {
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.round(knapp.hojd * 0.75)
+                width: Math.round(knapp.hojd * 0.84)
                 height: width
                 source: "file:///usr/share/klassisk-os/start.svg"
                 fallback: "start-here-kde"

@@ -8,7 +8,7 @@
         ],
         "Category": "Application Launchers",
         "Description": "Grön startknapp och startmeny i XP-stil med sök, favoriter och genvägar",
-        "Icon": "start-here-kde",
+        "Icon": "/usr/share/klassisk-os/start.svg",
         "Id": "se.klassiskos.startmeny",
         "License": "GPL-2.0+",
         "Name": "Klassisk startmeny",

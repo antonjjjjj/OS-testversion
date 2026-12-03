@@ -346,8 +346,9 @@ Item {
                         onKlickad: meny.korProgram("systemsettings")
                     }
                     PlatsRad {
-                        text: "Appbutik"; ikon: "plasmadiscover"
-                        onKlickad: meny.korProgram("plasma-discover")
+                        text: "Appbutik"; ikon: "system-software-install"
+                        // APPBUTIK byts mot rätt programfil när OS:et byggs (Bazaar i Bazzite)
+                        onKlickad: meny.korProgram("gtk-launch APPBUTIK || kioclient exec /usr/share/applications/APPBUTIK")
                     }
                     PlatsRad {
                         text: "Nätverk"; ikon: "network-workgroup"

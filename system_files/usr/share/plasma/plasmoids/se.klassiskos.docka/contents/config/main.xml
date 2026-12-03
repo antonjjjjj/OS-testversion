@@ -8,7 +8,7 @@
   <group name="General">
     <entry name="launchers" type="StringList">
       <label>Program som är fästa i dockan.</label>
-      <default>preferred://filemanager,preferred://browser,applications:steam.desktop,applications:org.kde.discover.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop</default>
+      <default>preferred://filemanager,preferred://browser,applications:steam.desktop,applications:APPBUTIK,applications:org.kde.konsole.desktop,applications:systemsettings.desktop</default>
     </entry>
     <entry name="forstoring" type="Double">
       <label>Hur mycket ikonerna förstoras (1.0 = ingen förstoring).</label>

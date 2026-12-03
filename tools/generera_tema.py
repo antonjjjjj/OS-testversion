@@ -159,22 +159,28 @@ def panel() -> str:
 {chr(10).join('    ' + b for b in bitar)}
   </g>
   <rect id="hint-compose-over-border" x="0" y="0" width="1" height="1" fill="none"/>
+  <!-- Innermarginaler: hörnen är 14 px men innehållet ska få nästan hela höjden -->
+  <rect id="hint-top-margin" x="0" y="0" width="1" height="4" fill="none"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="1" height="4" fill="none"/>
+  <rect id="hint-left-margin" x="0" y="0" width="10" height="1" fill="none"/>
+  <rect id="hint-right-margin" x="0" y="0" width="10" height="1" fill="none"/>
 </svg>"""
 
 
 def startikon() -> str:
-    """Egen startsymbol: en grön rund knapp med en vit 'play'-pil."""
+    """Klassisk OS-loggan "Trio": tre glänsande kulor i blått, grönt och orange."""
+    def kula(id, cx, cy, r, ljus, mitt, mork):
+        return (f'<radialGradient id="{id}" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="{ljus}"/>'
+                f'<stop offset="0.55" stop-color="{mitt}"/><stop offset="1" stop-color="{mork}"/></radialGradient>',
+                f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{id})" stroke="#FFFFFF" stroke-width="2"/>'
+                f'<ellipse cx="{cx - r*0.15}" cy="{cy - r*0.48}" rx="{r*0.55}" ry="{r*0.28}" fill="#FFFFFF" opacity="0.55"/>')
+    d1, c1 = kula("t1", 32, 20, 15, "#BFE3FF", "#2F86F2", "#1747B8")
+    d2, c2 = kula("t2", 19, 42, 15, "#D8F7B0", "#4CB43C", "#237A1E")
+    d3, c3 = kula("t3", 45, 42, 15, "#FFE2A8", "#F59A1B", "#C2600A")
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="r" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="{F['start_ljus']}"/>
-      <stop offset="0.6" stop-color="{F['start_mitt']}"/>
-      <stop offset="1" stop-color="{F['start_mork']}"/>
-    </radialGradient>
-  </defs>
-  <circle cx="32" cy="32" r="29" fill="url(#r)" stroke="#FFFFFF" stroke-width="3"/>
-  <path d="M25,18 L46,32 L25,46 Z" fill="#FFFFFF"/>
+  <defs>{d1}{d2}{d3}</defs>
+  {c2}{c3}{c1}
 </svg>"""
 
 
