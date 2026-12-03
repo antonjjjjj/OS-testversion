@@ -1,0 +1,11 @@
+# Live-versionen av Kula OS som Titanoboa gör ISO av.
+# Bygger på den vanliga avbildningen och lägger till installationsprogram och
+# live-inställningar (efter Titanoboas exempel för Bazzite).
+# Byggs med: podman build --cap-add sys_admin --security-opt label=disable --squash
+ARG AVBILDNING=ghcr.io/antonjjjjj/kula-os:latest
+FROM ${AVBILDNING}
+ARG AVBILDNING
+COPY ./src /src
+RUN --mount=type=cache,target=/var/tmp/libdnf5,id=libdnf5 \
+    AVBILDNING="${AVBILDNING}" /src/build.sh
+RUN rm -rf /src

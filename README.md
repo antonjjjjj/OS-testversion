@@ -110,7 +110,7 @@ tools/generera_tema.py            Ritar tema, fält och Trio-loggan
 tools/generera_uppstart.py        Ritar uppstarts- och inloggningsbilderna (kräver rsvg-convert)
 tools/generera_ikoner.py          Ritar ikonpaketet Kula
 tools/generera_ljud.py            Komponerar ljudtemat Kula (kräver numpy och ffmpeg)
-iso_files/konfigurera-iso.sh      Lägger till installationsprogrammet i Live-ISO:n
+iso_files/                        Live-versionen av Kula OS som blir ISO (installationsprogram, välkomstruta)
 docs/FARDPLAN.md                  Vad som är klart och vad som kommer
 ```
 

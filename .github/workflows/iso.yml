@@ -1,9 +1,9 @@
 # Bygger en Live-ISO av Kula OS med Universal Blues verktyg Titanoboa
-# (samma sätt som Bazzites och Bluefins egna ISO-filer byggs).
+# (samma verktyg som Bazzites och Bluefins ISO-filer).
 # Starta från USB → prova Kula OS → klicka "Installera Kula OS".
 #
+# Steg: 1) bygg en live-version av avbildningen (iso_files/) 2) Titanoboa gör ISO av den.
 # Körs manuellt: Actions → "Bygg installations-ISO" → Run workflow → välj variant.
-# ISO:n hamnar som nedladdningsbar fil (artifact) längst ned på körningens sida.
 name: Bygg installations-ISO
 
 on:
@@ -28,25 +28,36 @@ jobs:
       packages: read
     env:
       AVBILDNING: ghcr.io/${{ github.repository_owner }}/${{ inputs.variant }}:latest
+      LIVE: localhost/${{ inputs.variant }}-live:latest
     steps:
       - uses: actions/checkout@v5
 
       - name: Frigör diskutrymme
         uses: ublue-os/remove-unwanted-software@v9
 
-      - name: Förbered installationsskriptet
+      # Avbildningarna är stora: lägg containerlagringen på den extra disken
+      - name: Flytta containerlagring till /mnt
         run: |
-          sed "s|AVBILDNING|${AVBILDNING}|g" iso_files/konfigurera-iso.sh > "${{ github.workspace }}/konfigurera-iso.sh"
-          chmod +x "${{ github.workspace }}/konfigurera-iso.sh"
-          grep ostreecontainer "${{ github.workspace }}/konfigurera-iso.sh"
+          sudo mkdir -p /mnt/containers
+          sudo rm -rf /var/lib/containers
+          sudo ln -s /mnt/containers /var/lib/containers
+          df -h / /mnt
+
+      - name: Bygg live-versionen av Kula OS
+        run: |
+          sudo podman build --pull=always \
+            --cap-add sys_admin --security-opt label=disable --squash \
+            --build-arg AVBILDNING="${AVBILDNING}" \
+            -t "${LIVE}" -f iso_files/Containerfile iso_files
+          # Basavbildningen behövs inte längre – spara plats
+          sudo podman rmi "${AVBILDNING}" || true
+          df -h / /mnt
 
       - name: Bygg Live-ISO
         id: build
         uses: ublue-os/titanoboa@main
         with:
-          image-ref: ${{ env.AVBILDNING }}
-          hook-post-rootfs: ${{ github.workspace }}/konfigurera-iso.sh
-          builder-distro: fedora
+          image-ref: ${{ env.LIVE }}
 
       - name: Namnge och räkna kontrollsumma
         run: |
