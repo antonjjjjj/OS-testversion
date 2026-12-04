@@ -86,10 +86,10 @@ EOF
              rpm-ostreed-automatic.timer uupd.timer ublue-guest-user.service \
              ublue-os-media-automount.service ublue-system-setup.service check-sb-key.service \
              kula-uppdateringskalla.service; do
-        systemctl disable "$s"
+        systemctl disable "$s" || :
     done
     for s in ublue-flatpak-manager.service podman-auto-update.timer ublue-user-setup.service; do
-        systemctl --global disable "$s"
+        systemctl --global disable "$s" || :
     done
 )
 rm -vf /etc/skel/.config/autostart/steam*.desktop
